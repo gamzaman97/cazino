@@ -787,6 +787,97 @@ table.tbl{border:1px solid #2f2f34}
 .mplus.show{animation:mplus 2s ease-out forwards}
 @keyframes mplus{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:translateY(0)}75%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 @media (max-width:700px){.money{min-width:0;padding:4px 8px 4px 5px}.mcoin{width:24px;height:24px;font-size:12px}.money .mtx b{font-size:15px}}
+/* 대기 문구 (게임 끝난 뒤 다음 회차 안내) */
+.wait-pill{position:absolute;left:50%;top:12px;transform:translate(-50%,-6px);z-index:6;white-space:nowrap;pointer-events:none;
+  background:rgba(8,8,10,.86);border:1px solid rgba(255,198,42,.5);color:#ddd;font-size:13px;font-weight:700;padding:7px 14px;border-radius:2px;
+  opacity:0;transition:opacity .3s,transform .3s;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.wait-pill.show{opacity:1;transform:translate(-50%,0)}
+.wait-pill b{color:#ffc62a}.wait-pill em{font-style:normal;color:#fff;font-weight:800}
+.felt,.rl-stage,.sj-screen{position:relative}
+/* ═════════════ 모바일 최적화 ═════════════ */
+.game-wrap>*,.lad-wrap>*,.hs-grid>*,.home-grid>*,.rl-stage>*{min-width:0}
+@media (max-width:760px){
+  html,body{overflow-x:hidden}
+  main{padding:10px}
+  .notice-bar{height:26px;font-size:11px;padding:0 10px}
+  header.top{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;padding:8px 10px 0}
+  header.top .logo b{font-size:17px}
+  header.top .logo i{display:none}
+  .user-box{justify-self:end;gap:6px}
+  .who,#btnLogout{display:none}
+  #btnCharge{padding:8px 10px}
+  nav{grid-column:1/-1;margin:0 -10px;border-left:0;border-top:1px solid #2c2c2c;-webkit-overflow-scrolling:touch}
+  nav a{padding:11px 12px;font-size:13px;flex:none}
+  .game-wrap,.lad-wrap,.home-grid,.hs-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  .game-head{margin-bottom:10px}
+  .game-head h2{font-size:18px}.game-head h2 small{display:none}
+  .panel{padding:12px}
+  .panel>h3,.side .panel>h3{margin:-12px -12px 12px;padding:10px 12px;font-size:13.5px}
+  /* 홈 */
+  .hero.mainban{padding:20px 16px;min-height:0}
+  .mainban h1{font-size:25px;line-height:1.25}
+  .mb-sub{font-size:13px!important;margin:8px 0 10px!important}
+  .mb-list{gap:4px;margin-bottom:14px}
+  .mb-list li{font-size:11px;padding:4px 7px}
+  .hero .actions{gap:6px}.hero .actions .btn{flex:1;text-align:center;padding:11px 8px;font-size:13px}
+  .sec-title{font-size:15px}
+  .games{grid-template-columns:1fr 1fr;gap:8px}
+  .gcard .art{height:96px}
+  .gt{font-size:19px}.gs{font-size:10px}
+  .gf{width:46px;height:46px;top:25px}.gf.l{left:calc(50% - 56px)}.gf.r{right:calc(50% - 56px)}
+  .gvs{font-size:16px}
+  .gpx svg{width:40px;height:40px}.gt.sm{font-size:14px}
+  .gcard .meta{padding:8px 10px}.gcard .meta b{font-size:14px}.gcard .meta p{font-size:10.5px}
+  /* 타이머 */
+  .timer{padding:8px 12px;margin-bottom:8px}.timer .cd{font-size:24px}.timer .rd{font-size:14px}
+  .close-note{font-size:11px}
+  /* 룰렛 */
+  .rl-stage{grid-template-columns:1fr 1fr;padding:44px 10px 14px;gap:10px}
+  .rl-wheel-wrap{grid-column:1/-1;grid-row:1;width:100%;max-width:290px;margin:0 auto}
+  .rl-card .ph{max-width:92px}.rl-card b{font-size:17px}.rl-card small{font-size:10px}
+  /* 바카라 */
+  .felt{padding:44px 8px 12px}
+  .felt .brand{display:none}
+  .hands{gap:4px}
+  .hand .lbl{font-size:13px}
+  .spots.lux{gap:6px}
+  .spots.lux .spot.big{min-height:64px}
+  /* 슈퍼점프 */
+  .sj-screen.px{border-width:2px}
+  /* 별다리 */
+  .lad-board{padding:10px}
+  #lHist .ra{--cell:22px}
+  /* 베팅내역 */
+  .hs-bar{gap:8px}
+  .hs-tools{width:100%}.hs-tools .btn{flex:1}
+  .hs-cards{grid-template-columns:1fr 1fr;gap:6px}
+  .hs-card{padding:10px}
+  .hs-card:first-child{grid-column:1/-1}
+  .hs-card b{font-size:17px}
+  .hs-bars{height:130px;gap:2px}
+  .hs-col span{font-size:8px}
+  .tbl{font-size:12px}.tbl td,.tbl th{padding:7px 5px}
+  .hs-rate{min-width:80px}
+  .panel>h3 .hs-sel{font-size:11px}
+  /* 알림 · 대기문구 */
+  #toasts{left:10px;right:10px;bottom:10px}.toast{max-width:none;font-size:13px}
+  .wait-pill{font-size:11.5px;padding:5px 10px;top:8px}
+  .ra-chips b{font-size:11.5px}
+}
+.lad-board{background:radial-gradient(ellipse at 50% 30%,#1c1c21,#0c0c0e 75%);border:1px solid #2f2f34;border-radius:2px}
+
+@media (max-width:760px){
+  .hands{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:8px 0 14px}
+  .hand{min-width:0}
+  .hand .lbl{font-size:12px;letter-spacing:.04em;gap:6px}
+  .hand .score{width:28px;height:28px;font-size:15px}
+  .hand .cards{gap:0;min-height:78px}
+  .hand .pcard{font-size:6.6px}
+  .hand .pcard+.pcard{margin-left:-12px}
+  .hand .pcard.side3{margin:0 4px 0 6px}
+  .hand.p .cards{justify-content:flex-start;padding-left:2px}
+  .hand.bk .cards{justify-content:flex-end;padding-right:2px}
+}
 </style>
 </head>
 <body>
@@ -858,8 +949,8 @@ window.IMG = { hj: 'data:image/webp;base64,UklGRsL/AABXRUJQVlA4WAoAAAAgAAAAOQIA2
     baccarat: { period: 40000, close: 8000, keys: ['player', 'banker', 'tie', 'ppair', 'bpair'], payDelay: 10500 },
     angel: { period: 60000, close: 10000, keys: ['hj', 'sc'], onePerRound: true, payDelay: 10500 }, // 현준 vs 상철 룰렛
     jump: { period: 40000, close: 5000, keys: ['left', 'right', 'silver', 'gold'], onePerRound: true, payDelay: 9500 },
-    ladder1: { period: 60000, close: 10000, keys: ['L', 'R', '3', '4', 'ODD', 'EVEN', 'L3E', 'L4O', 'R3O', 'R4E'] },
-    ladder3: { period: 180000, close: 20000, keys: ['L', 'R', '3', '4', 'ODD', 'EVEN', 'L3E', 'L4O', 'R3O', 'R4E'] },
+    ladder1: { period: 60000, close: 10000, onePerRound: true, payDelay: 8000, keys: ['L', 'R', '3', '4', 'ODD', 'EVEN', 'L3E', 'L4O', 'R3O', 'R4E'] },
+    ladder3: { period: 180000, close: 20000, onePerRound: true, payDelay: 8000, keys: ['L', 'R', '3', '4', 'ODD', 'EVEN', 'L3E', 'L4O', 'R3O', 'R4E'] },
   };
 
   const fresh = () => ({ name: null, balance: 0, bets: [], seq: 1, coupons: {}, ledger: [], day: dayKey() });
@@ -1287,7 +1378,11 @@ function roundGame(v, game, { limit = 60, onResult, onClose, onData } = {}) {
       const last = d.history[0];
       if (!last) { shown = -1; return; }
       // 페이지를 떠난 뒤 남은 애니메이션 오류는 무시
-      const run = (h, first) => Promise.resolve().then(() => onResult(h, first)).catch(() => {});
+      const run = (h, first) => {
+        if (!first) ctrl.busy = true;
+        return Promise.resolve().then(() => onResult(h, first)).catch(() => {})
+          .then(() => (first ? 0 : sleep(2400))).then(() => { ctrl.busy = false; });
+      };
       if (shown === null) { shown = last.round; run(last, true); }
       else if (last.round !== shown) {
         shown = last.round; run(last, false);
@@ -1317,6 +1412,11 @@ function roundGame(v, game, { limit = 60, onResult, onClose, onData } = {}) {
     $('[data-bar]', v).style.width = 100 * (1 - left / (d.endAt - d.startAt)) + '%';
     $$('[data-act=play]', v).forEach((b) => { b.disabled = closed; b.textContent = closed ? '베팅마감' : b.dataset.label; });
     ctrl.closed = closed;
+    const wp = $('[data-wait]', v);
+    if (wp) {
+      wp.classList.toggle('show', !ctrl.busy);
+      wp.innerHTML = closed ? `<b>${d.no}회차</b> 베팅마감 · <em>${s}초</em> 후 결과 공개` : `<b>${d.no}회차</b> 대기중 · <em>${s}초</em> 후 진행`;
+    }
     if (closed && wasClosed === false && onClose) onClose();
     wasClosed = closed;
     if (left <= 0 && !d.ended) { d.ended = true; setTimeout(poll, 400); }
@@ -1629,7 +1729,7 @@ PAGES.baccarat = (v) => {
           <div class="spot player big" data-k="player"><b>PLAYER</b><small>1 : 1</small></div>
           <div class="spot banker big" data-k="banker"><b>BANKER</b><small>1 : 0.95</small></div>
         </div>
-        <div class="result-banner" id="banner"></div>
+        <div class="result-banner" id="banner"></div><div class="wait-pill" data-wait></div>
       </div>
       <div style="margin-top:16px">${bacDockHTML()}</div>
     </div>
@@ -1716,7 +1816,7 @@ PAGES.angel = (v) => {
         <div class="rl-card hj" id="cardHJ"><div class="ph"><img src="${FACE.hj}" alt="현준"></div><b>현준</b><small>LEFT · x1.95</small></div>
         <div class="rl-wheel-wrap"><div class="rl-pointer"></div><div class="rl-wheel" id="wheel">${wheelSVG()}</div></div>
         <div class="rl-card sc" id="cardSC"><div class="ph"><img src="${FACE.sc}" alt="상철"></div><b>상철</b><small>RIGHT · x1.95</small></div>
-        <div class="result-banner" id="banner"></div>
+        <div class="result-banner" id="banner"></div><div class="wait-pill" data-wait></div>
       </div>
       <div id="bpRoot" style="margin-top:16px"></div>
     </div>
@@ -1798,7 +1898,7 @@ PAGES.jump = (v) => {
   <div class="game-head"><h2>슈퍼 점프 <small>SUPER JUMP · 40초 회차</small></h2></div>
   <div class="sj">
     <div>${timerHTML(5)}</div>
-    <div class="sj-screen px" id="sjScreen">
+    <div class="sj-screen px" id="sjScreen"><div class="wait-pill" data-wait></div>
       <div class="px-world" id="world">
         <div class="px-cloud" style="left:90px;top:70px">${pix(SPR.cloud, SPR.cloudPal, 5)}</div>
         <div class="px-cloud" style="left:560px;top:40px">${pix(SPR.cloud, SPR.cloudPal, 4)}</div>
@@ -1974,11 +2074,11 @@ function ladderPage(mode) {
     <div class="panel" style="margin-top:16px"><h3>오늘 결과 분석</h3><div id="lHist"></div>
       <div class="ra-recent-t">최근 회차</div><div class="hist-grid" id="lRecent"></div></div>`;
 
-    let animating = false, alive = true;
+    let animating = false, alive = true, stage = 'wait', lc = null, waitT = 0;
     cleanup.push(() => (alive = false));
 
     const cv = $('#lCv'), W = 360, H = 420, dpr = window.devicePixelRatio || 1;
-    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = '100%'; cv.style.maxWidth = W + 'px'; cv.style.height = 'auto'; cv.style.aspectRatio = W + ' / ' + H;
     const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
     const X = [90, 270], TOP = 70, BOT = 350;
     function pathFor(r) {
@@ -2000,7 +2100,7 @@ function ladderPage(mode) {
     }
     function draw(r, prog, hidden) {
       ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
-      ctx.strokeStyle = '#2f3d61'; ctx.lineWidth = 8;
+      ctx.strokeStyle = r && !hidden ? '#3a3a42' : '#2a2a30'; ctx.lineWidth = 8;
       X.forEach((x) => { ctx.beginPath(); ctx.moveTo(x, TOP); ctx.lineTo(x, BOT); ctx.stroke(); });
       const show = r && !hidden;
       const endSide = show ? (pathFor(r).pts.slice(-1)[0][0] === X[0] ? 0 : 1) : -1;
@@ -2009,9 +2109,25 @@ function ladderPage(mode) {
       circle(X[0], BOT + 32, 22, '#2f6fe0', '홀', show && prog >= 1 ? endSide === 0 : undefined);
       circle(X[1], BOT + 32, 22, '#d62839', '짝', show && prog >= 1 ? endSide === 1 : undefined);
       if (!show) {
-        ctx.fillStyle = 'rgba(10,15,34,.75)'; ctx.fillRect(X[0] - 20, TOP + 10, X[1] - X[0] + 40, BOT - TOP - 20);
-        ctx.fillStyle = '#f4c95d'; ctx.font = '800 64px "Nanum Gothic", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('?', W / 2, (TOP + BOT) / 2 + 20);
-        ctx.fillStyle = '#8b96b2'; ctx.font = '700 13px "Nanum Gothic", sans-serif'; ctx.fillText(hidden === 'draw' ? '추첨 대기중…' : '오늘 첫 회차 진행중', W / 2, (TOP + BOT) / 2 + 52);
+        // 대기 화면: 심플한 카드 + 다음 회차 카운트다운
+        const d = lc && lc.data, cy = (TOP + BOT) / 2, F = '"Nanum Gothic", sans-serif';
+        ctx.save();
+        ctx.fillStyle = 'rgba(12,12,14,.92)'; ctx.strokeStyle = 'rgba(255,198,42,.55)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(W / 2 - 128, cy - 74, 256, 148, 6); else ctx.rect(W / 2 - 128, cy - 74, 256, 148); ctx.fill(); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        if (!d) { ctx.fillStyle = '#9c9ca3'; ctx.font = `700 14px ${F}`; ctx.fillText('불러오는 중…', W / 2, cy); ctx.restore(); return; }
+        const now = Date.now() + lc.offset, left = Math.max(0, Math.ceil((d.endAt - now) / 1000)), closed = now >= d.closeAt;
+        const mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
+        ctx.fillStyle = '#ffc62a'; ctx.font = `800 26px ${F}`; ctx.fillText(`${d.no}회차`, W / 2, cy - 40);
+        ctx.fillStyle = closed ? '#ff5a64' : '#9c9ca3'; ctx.font = `700 13px ${F}`;
+        ctx.fillText(closed ? '베팅마감 · 추첨 준비중' : '대기중 · 베팅 가능', W / 2, cy - 12);
+        ctx.fillStyle = '#fff'; ctx.font = `800 34px ${F}`; ctx.fillText(`${mm}:${ss}`, W / 2, cy + 24);
+        ctx.fillStyle = '#7a7a82'; ctx.font = `700 12px ${F}`; ctx.fillText(`${left}초 후 진행`, W / 2, cy + 54);
+        // 진행 바
+        const tot = d.endAt - d.startAt, k = Math.min(1, Math.max(0, 1 - (d.endAt - now) / tot));
+        ctx.fillStyle = '#2a2a30'; ctx.fillRect(W / 2 - 100, cy + 66, 200, 3);
+        ctx.fillStyle = closed ? '#e3212f' : '#ffc62a'; ctx.fillRect(W / 2 - 100, cy + 66, 200 * k, 3);
+        ctx.restore();
         return;
       }
       const { pts, ys } = pathFor(r);
@@ -2028,7 +2144,7 @@ function ladderPage(mode) {
       ctx.stroke(); ctx.restore(); star(head[0], head[1], 15);
     }
     async function animate(h) {
-      animating = true; $('#lRes').classList.remove('show');
+      animating = true; stage = 'anim'; clearTimeout(waitT); $('#lRes').classList.remove('show');
       draw(h.g, 0); await sleep(500);
       const t0 = performance.now(), dur = 2600;
       await new Promise((res) => {
@@ -2038,9 +2154,10 @@ function ladderPage(mode) {
       animating = false; if (!alive) return;
       $('#lRes').innerHTML = `${h.no}회차 ${LBALL.start(h.g.start)}${LBALL.lines(h.g.lines)}${LBALL.oe(h.g.oe)}`;
       $('#lRes').classList.add('show');
-      setTimeout(() => $('#lRes') && $('#lRes').classList.remove('show'), 3500);
+      stage = 'result'; waitT = setTimeout(() => { if ($('#lRes')) $('#lRes').classList.remove('show'); if (stage === 'result') stage = 'wait'; }, 5000);
     }
     draw(null, 0, true);
+    const wiv = setInterval(() => { if (alive && stage === 'wait') draw(null, 0, true); }, 250); cleanup.push(() => clearInterval(wiv));
     const ctrl = roundGame(v, game, {
       limit: 1500,
       onData: (d) => {
@@ -2052,11 +2169,12 @@ function ladderPage(mode) {
         const k = d.history.length ? d.history[0].round : -1;
         if ($('#lRecent')._k !== k) { $('#lRecent')._k = k; $('#lRecent').innerHTML = d.history.slice(0, 20).map((h) => `<div class="hist-col">${h.no}${LBALL.start(h.g.start)}${LBALL.lines(h.g.lines)}${LBALL.oe(h.g.oe)}</div>`).join('') || '<span style="color:var(--dim)">오늘 결과가 아직 없습니다.</span>'; }
       },
-      onClose: () => { if (!animating) draw(null, 0, 'draw'); },
-      onResult: (h, first) => (first ? draw(h.g, 1) : animate(h)),
+      onClose: () => { if (!animating) stage = 'wait'; },
+      onResult: (h, first) => { if (!first) return animate(h); stage = 'result'; draw(h.g, 1); clearTimeout(waitT); waitT = setTimeout(() => { if (stage === 'result') stage = 'wait'; }, 3000); },
     });
+    lc = ctrl;
     const B = '#4a8bff', R = '#ff4d5e';
-    betPanel($('#bpRoot'), game, ctrl, { groups: [
+    betPanel($('#bpRoot'), game, ctrl, { onePerRound: true, groups: [
       { title: '출발', picks: [{ k: 'L', label: '좌출발', color: B, odds: 1.95 }, { k: 'R', label: '우출발', color: R, odds: 1.95 }] },
       { title: '줄 수', picks: [{ k: '3', label: '3줄', color: '#8b5cf6', odds: 1.95 }, { k: '4', label: '4줄', color: '#f59e0b', odds: 1.95 }] },
       { title: '홀 / 짝', picks: [{ k: 'ODD', label: '홀', color: B, odds: 1.95 }, { k: 'EVEN', label: '짝', color: R, odds: 1.95 }] },
