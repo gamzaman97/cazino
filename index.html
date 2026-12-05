@@ -2386,7 +2386,7 @@ PAGES.history = async (v) => {
     $('#mRst').onclick = async () => { await api('/api/stats/reset', {}); $('#modal').classList.add('hidden'); toast('누적 통계를 초기화했습니다.', 'ok'); load(); };
   };
   await load();
-  const iv = setInterval(load, SERVER ? 15000 : 5000); cleanup.push(() => clearInterval(iv));
+  const iv = setInterval(load, SERVER ? 30000 : 5000); cleanup.push(() => clearInterval(iv));
 };
 // ───────────────────────── 랭킹 (서버 모드) ─────────────────────────
 if (SERVER) PAGES.ranking = async (v) => {
@@ -2559,7 +2559,7 @@ if (SERVER) PAGES.admin = async (v) => {
   paintFilter();
   try { await loadSummary(); } catch (e) { return fail(e); }
   loadTab();
-  const iv = setInterval(() => { loadSummary().catch(() => {}); if (ui.tab === 'users') loadTab(); }, 20000);
+  const iv = setInterval(() => { loadSummary().catch(() => {}); if (ui.tab === 'users') loadTab(); }, 30000);
   cleanup.push(() => clearInterval(iv));
 };
 
