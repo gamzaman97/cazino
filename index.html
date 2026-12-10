@@ -1821,6 +1821,93 @@ button.bj-spot:not(:disabled):hover{border-color:#ffd166;box-shadow:inset 0 0 0 
   .mebar .xpbar{position:static;display:block;width:100%;height:4px}
   .mebar small{font-size:9.5px;color:var(--dim)}
 }
+/* ═════════ 하이로우 ═════════ */
+.art.hilo{background:radial-gradient(circle at 50% 40%,#13625c,#06302d 60%,#031614)}
+.ghilo{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-weight:900}
+.ghilo b{font-size:26px;color:#ff6b5a;text-shadow:0 0 10px rgba(255,90,70,.8);animation:grps 1.2s ease-in-out infinite}
+.ghilo b.lo{color:#4de3ff;text-shadow:0 0 10px rgba(70,220,255,.8);animation-delay:.6s}
+.ghilo i{font-style:normal;display:grid;place-items:center;width:30px;height:42px;border-radius:5px;background:#fbf7ee;color:#7d0d1b;font-size:22px;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.hl-table{--gold:#d9b25f;position:relative;padding:16px 18px 18px;border-radius:26px;user-select:none;-webkit-user-select:none;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#167069 0,#0b4744 45%,#062a28 80%),#062a28;
+  border:2px solid var(--gold);box-shadow:inset 0 0 0 7px #3a2410,inset 0 0 0 9px rgba(217,178,95,.55),inset 0 0 60px rgba(0,0,0,.55),0 26px 60px rgba(0,0,0,.55)}
+.hl-table::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.07;background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 4px)}
+.hl-table.bust{animation:shake .45s}
+.hl-table.bust::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,40,40,.25),transparent 70%);pointer-events:none}
+.hl-table.won::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,210,90,.28),transparent 70%);pointer-events:none;animation:blinkSoft .4s 4}
+.hl-sign{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:2px 0 10px;font-weight:900;letter-spacing:.14em}
+.hl-sign span{font-size:clamp(24px,5.6vw,34px)}
+.hl-sign .hi{color:#ffd9cf;text-shadow:0 0 6px #ff5a3c,0 0 16px #ff5a3c,0 0 30px rgba(255,80,50,.6);animation:neon1 3s infinite}
+.hl-sign .lo{color:#d6fbff;text-shadow:0 0 6px #22d3ff,0 0 16px #22d3ff,0 0 30px rgba(30,200,255,.6);animation:neon1 3s 1.5s infinite}
+.hl-sign i{font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.05em}
+@keyframes neon1{0%,92%,100%{opacity:1}94%{opacity:.4}96%{opacity:1}97%{opacity:.6}}
+.hl-hist{display:flex;justify-content:center;align-items:center;gap:4px;min-height:44px;margin-bottom:6px;overflow:hidden}
+.hl-hist .pcard.hl-mini{font-size:4px;opacity:.85}
+.hl-hist .pcard.hl-mini:last-child{opacity:1;box-shadow:0 0 0 2px var(--gold);border-radius:3px}
+.hl-hint{font-size:11px;color:rgba(255,255,255,.35)}
+.hl-stage{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:6px 0 14px}
+.hl-slot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hl-slot small{font-size:10.5px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.hl-card{display:grid;place-items:center;min-height:calc(10.6em * 1);font-size:clamp(11px,2.6vw,15px)}
+.hl-card .pcard.hl-pc{font-size:inherit}
+.hl-card .pcard.hl-pc .in{transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+.hl-card .pcard.good .b{box-shadow:0 0 0 3px #5df0a0,0 0 26px rgba(90,240,160,.8)}
+.hl-card .pcard.bad .b{box-shadow:0 0 0 3px #ff4d5e,0 0 26px rgba(255,70,90,.8)}
+.hl-mid{display:flex;flex-direction:column;align-items:center}
+.hl-mult{text-align:center;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(217,178,95,.45);min-width:120px}
+.hl-mult small{display:block;font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.hl-mult b{display:block;font-family:'Courier New',ui-monospace,monospace;font-size:clamp(24px,5.5vw,34px);color:#ffd36b;text-shadow:0 0 12px rgba(255,200,80,.6)}
+.hl-mult b.bump{animation:bump .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{from{transform:scale(1.5)}}
+.hl-mult span{display:block;font-size:11.5px;color:rgba(255,255,255,.7);margin-top:2px}
+.hl-mult span b{display:inline;font-family:inherit;font-size:inherit;color:#5df0a0;text-shadow:none}
+.hl-play.hide,.hl-betrow.hide{display:none}
+.hl-guess{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hl-g{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;gap:0 10px;padding:12px 14px;border-radius:16px;border:0;cursor:pointer;color:#fff;text-align:left;
+  box-shadow:0 6px 0 rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.3);transition:transform .08s,box-shadow .08s,filter .2s}
+.hl-g.hi{background:linear-gradient(180deg,#ff6f5a,#c2281b)}
+.hl-g.lo{background:linear-gradient(180deg,#36c9f0,#1563b8)}
+.hl-g em{grid-row:span 2;font-style:normal;font-size:30px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.hl-g b{display:block;font-size:18px;font-weight:900}.hl-g small{font-size:10.5px;opacity:.8}
+.hl-g .odd{grid-column:1/-1;font-style:normal;font-size:12px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.25);opacity:.95}
+.hl-g .odd b{display:inline;font-size:13px;color:#fff6c8}
+.hl-g:active:not(:disabled),.hl-g.pick{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.25)}
+.hl-g:disabled{filter:saturate(.35) brightness(.6);cursor:default}
+.hl-g.pick{filter:brightness(1.2)!important}
+.hl-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:12px}
+.hl-skip,.hl-cash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px;border-radius:14px;cursor:pointer;font-weight:900;font-size:15px}
+.hl-skip{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.25);color:#fff}
+.hl-skip small{font-size:10px;font-weight:600;opacity:.7}
+.hl-cash{border:0;color:#2a1500;background:linear-gradient(180deg,#ffe48a,#e0a228);box-shadow:0 5px 0 #6b4300,inset 0 2px 0 rgba(255,255,255,.6)}
+.hl-cash b{font-family:'Courier New',ui-monospace,monospace;font-size:20px}
+.hl-cash.ready{animation:cashGlow 1.1s ease-in-out infinite}
+@keyframes cashGlow{50%{box-shadow:0 5px 0 #6b4300,0 0 26px rgba(255,210,90,.85),inset 0 2px 0 rgba(255,255,255,.6)}}
+.hl-cash:disabled,.hl-skip:disabled{filter:grayscale(.6) brightness(.6);cursor:default;animation:none}
+.hl-betrow{display:flex;flex-direction:column;align-items:center;gap:10px}
+.hl-bet{display:grid;grid-template-columns:44px minmax(140px,auto) 44px;gap:10px;align-items:center}
+.hl-bet>div{text-align:center;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid rgba(217,178,95,.45)}
+.hl-bet small{display:block;font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.hl-bet b{font-family:'Courier New',ui-monospace,monospace;font-size:24px;color:#fff}
+.hl-pm{width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,178,95,.7);background:rgba(0,0,0,.35);color:#ffd36b;font-size:22px;cursor:pointer}
+.hl-pm:disabled{opacity:.35;cursor:default}
+.hl-quick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.hl-quick button{min-width:48px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.hl-quick button.on{background:linear-gradient(180deg,#ffe48a,#e0a228);color:#2a1500;border-color:transparent}
+.hl-start{width:min(100%,360px);padding:14px;border-radius:16px;border:0;cursor:pointer;font-size:19px;font-weight:900;color:#2a1500;
+  background:linear-gradient(180deg,#ffe48a,#e0a228);box-shadow:0 6px 0 #6b4300,0 0 24px rgba(255,200,80,.35),inset 0 2px 0 rgba(255,255,255,.6);animation:cashGlow 1.6s ease-in-out infinite}
+.hl-start small{font-size:11px;letter-spacing:.2em;margin-left:6px;opacity:.7}
+.hl-start:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #6b4300}
+.hl-start:disabled{filter:grayscale(.6) brightness(.6);animation:none;cursor:default}
+.hl-tip{text-align:center;font-size:11px;color:rgba(255,255,255,.45);margin:12px 0 0}
+.hl-tip kbd{border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:0 4px;font-size:10px}
+.hl-pop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;font-size:clamp(34px,8vw,54px);font-weight:900;animation:hlPop 1.2s ease-out forwards;text-align:center;line-height:1}
+.hl-pop small{display:block;font-size:14px;margin-top:4px}
+.hl-pop.good{color:#5df0a0;text-shadow:0 0 18px rgba(90,240,160,.9),0 3px 0 #0a4a2a}
+.hl-pop.bad{color:#ff5a6a;text-shadow:0 0 18px rgba(255,80,100,.9),0 3px 0 #4a0a12}
+@keyframes hlPop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-110%) scale(1);opacity:0}}
+.hl-odds td,.hl-odds th{padding:4px 6px;font-size:12px}
+.hl-odds tr.cur td{background:rgba(255,211,107,.14)}
+.hl-odds b{color:#ffd36b}
+@media (max-width:560px){.hl-table{padding:12px 10px 14px}.hl-g{padding:10px;gap:0 6px}.hl-g em{font-size:24px}.hl-g b{font-size:16px}.hl-g .odd{font-size:10.5px}.hl-mult{min-width:92px;padding:8px}.hl-stage{gap:6px}}
 </style>
 </head>
 <body>
@@ -1852,6 +1939,7 @@ button.bj-spot:not(:disabled):hover{border-color:#ffd166;box-shadow:inset 0 0 0 
       <a href="#/baccarat" data-r="baccarat">바카라</a>
       <a href="#/roulette" data-r="roulette">룰렛</a>
       <a href="#/blackjack" data-r="blackjack">블랙잭</a>
+      <a href="#/hilo" data-r="hilo" class="nav-ev">하이로우</a>
       <a href="#/slot" data-r="slot" class="nav-ev">슬롯</a>
       <a href="#/rps" data-r="rps" class="nav-ev">짱깸뽀</a>
       <a href="#/crash" data-r="crash" class="nav-ev">떡상 로켓</a>
@@ -1967,8 +2055,8 @@ const SHOP_C = [
 ].map(([id, type, name, price, lv]) => ({ id, type, name, price, lv }));
 // 업적 칭호 이름 · 등급 (조건은 서버가 알려줌 · 히든은 달성 전까지 비밀)
 const ACH_C = [['a_first', '카지노 입문', 1], ['a_regular', '단골손님', 1], ['a_ghost', '카지노 지박령', 3], ['a_bet1', '억대 플레이어', 2], ['a_bet10', '10억 큰손', 3],
-  ['a_bac', '바카라 귀신', 2], ['a_rl', '룰렛 중독자', 2], ['a_bj', '블랙잭 마스터', 2], ['a_rps', '짱깸뽀 장인', 2], ['a_slot', '슬롯 중독자', 2], ['a_crash', '로켓 조종사', 2], ['a_mole', '복수의 화신', 2], ['a_mini', '미니게임 러버', 2],
-  ['h_bj21', '천운의 21', 4], ['h_rps20', '짱깸뽀 잭팟', 4], ['h_slot', '골드 러시', 4], ['h_space', '우주 비행사', 4], ['h_perfect', '퍼펙트 복수', 4], ['h_tie', '타이 사냥꾼', 4], ['h_allin', '간 큰 놈', 4],
+  ['a_bac', '바카라 귀신', 2], ['a_rl', '룰렛 중독자', 2], ['a_bj', '블랙잭 마스터', 2], ['a_rps', '짱깸뽀 장인', 2], ['a_slot', '슬롯 중독자', 2], ['a_hilo', '하이로우 고수', 2], ['a_crash', '로켓 조종사', 2], ['a_mole', '복수의 화신', 2], ['a_mini', '미니게임 러버', 2],
+  ['h_bj21', '천운의 21', 4], ['h_rps20', '짱깸뽀 잭팟', 4], ['h_slot', '골드 러시', 4], ['h_hilo', '예언자', 4], ['h_space', '우주 비행사', 4], ['h_perfect', '퍼펙트 복수', 4], ['h_tie', '타이 사냥꾼', 4], ['h_allin', '간 큰 놈', 4],
   ['h_x50', '인생 역전', 4], ['h_donor', '기부천사', 4], ['h_copy', '돈 복사기', 4]].map(([id, name, tier]) => ({ id, type: 'title', name, tier, ach: true }));
 const SHOP_ITEM = Object.fromEntries(SHOP_C.concat(ACH_C).map((x) => [x.id, x]));
 const lvNeedC = (lv) => 50 * lv * (lv - 1);
@@ -2015,7 +2103,7 @@ function levelUp(lv) { // 팝업 없이 레벨 배지만 잠깐 반짝
   ['#uLv', '#mLv'].forEach((s) => { const el = $(s); if (!el) return; el.classList.remove('lvflash'); void el.offsetWidth; el.classList.add('lvflash'); el.title = `레벨 업! Lv.${lv}`; });
 }
 
-const GAME_NAMES = { baccarat: '바카라', roulette: '룰렛', blackjack: '블랙잭', mole: '상철이형의 복수 시간', crash: '떡상 로켓', rps: '짱깸뽀', slot: '골드 러시 7', angel: '현준 vs 상철', boxing: 'KO 복싱', jump: '슈퍼 점프', ladder1: '별다리 1분', ladder3: '별다리 3분' };
+const GAME_NAMES = { baccarat: '바카라', roulette: '룰렛', blackjack: '블랙잭', mole: '상철이형의 복수 시간', crash: '떡상 로켓', rps: '짱깸뽀', slot: '골드 러시 7', hilo: '하이로우', angel: '현준 vs 상철', boxing: 'KO 복싱', jump: '슈퍼 점프', ladder1: '별다리 1분', ladder3: '별다리 3분' };
 const GAME_LIST = Object.keys(GAME_NAMES).filter((k) => k !== 'ladder3'); // 별다리 3분은 종료 (예전 기록 이름 표시용으로만 남김)
 const KEY_LABEL = {
   player: '플레이어', banker: '뱅커', tie: '타이', ppair: 'P페어', bpair: 'B페어',
@@ -2035,6 +2123,7 @@ function resultText(game, g) {
   if (game === 'angel') return ({ hj: '현준 승', sc: '상철 승' }[g.winner] || '-');
   if (game === 'boxing') return g.winner ? ` ${g.ko}R KO승` : '-';
   if (game === 'roulette') return g.n == null ? '-' : `${g.n} ${g.n === 0 ? '초록' : RL_RED_SET.has(g.n) ? '빨강' : '검정'}`;
+  if (game === 'hilo') return g.out === 'cash' ? `${g.n}연속 성공 · x${g.m} 챙김` : g.out === 'bust' ? `${g.n}연속 후 꽝` : '환불';
   if (game === 'slot') return g.x ? `x${g.x}${g.fs ? ` · 프리스핀 ${g.fs}회` : ''}` : (g.fs ? `프리스핀 ${g.fs}회` : '꽝');
   if (game === 'rps') return g.out ? `${RPS_EMO[g.h]} vs ${RPS_EMO[g.m]} · ${g.out === 'win' ? `승 x${g.mult}` : '패'}${g.draws ? ` (비김 ${g.draws})` : ''}` : '-';
   if (game === 'crash') return g.crash ? (g.cash ? `${g.cash}배 착지 · ${g.crash}배 펑` : `${g.crash}배에 펑`) : '-';
@@ -2175,7 +2264,7 @@ let liveSeen = null;
 async function loadTicker() {
   try {
     const live = await api('/api/live');
-    const base = ['<span>🎰 신작 <b>골드 러시 7</b> 슬롯 · 보너스 3개면 <b>프리스핀</b> · 최대 <b>2000배</b></span>', '<span>✊ 신작 <b>짱깸뽀</b> · 가위바위보 이기면 램프 룰렛 최대 <b>30배</b></span>', '<span>🚀 신작 <b>떡상 로켓</b> · 터지기 전에 착지하면 최대 <b>50배</b></span>', '<span>🔨 신작 <b>상철이형의 복수 시간</b> · 20초 동안 많이 때리면 최대 <b>3배</b></span>', '<span>⭐ 베팅할수록 <b>경험치</b>가 쌓여서 레벨 UP</span>',
+    const base = ['<span>🃏 신작 <b>하이로우</b> · 다음 카드가 높을까 낮을까? 맞힐수록 <b>배수 UP</b></span>', '<span>🎰 신작 <b>골드 러시 7</b> 슬롯 · 보너스 3개면 <b>프리스핀</b> · 최대 <b>2000배</b></span>', '<span>✊ 신작 <b>짱깸뽀</b> · 가위바위보 이기면 램프 룰렛 최대 <b>30배</b></span>', '<span>🚀 신작 <b>떡상 로켓</b> · 터지기 전에 착지하면 최대 <b>50배</b></span>', '<span>🔨 신작 <b>상철이형의 복수 시간</b> · 20초 동안 많이 때리면 최대 <b>3배</b></span>', '<span>⭐ 베팅할수록 <b>경험치</b>가 쌓여서 레벨 UP</span>',
       '<span>🛍 <b>상점</b>에서 칭호 · 닉네임 테두리 교환</span>', '<span>💰 충전은 위쪽 <b>충전</b> 버튼으로 신청 → 관리자 승인</span>'];
     const items = live.map((e) => `<span class="lv">${liveText(e)}</span>`);
     $('#ticker').innerHTML = (items.length ? items.concat(base.slice(0, 2)) : base).join('');
@@ -2559,6 +2648,7 @@ PAGES.home = async (v) => {
   v.innerHTML = `
   <div class="sec-title">실시간 미니게임</div>
   <div class="games">
+    ${gcard('hilo', 'hilo', `<span class="ghilo"><b>▲</b><i>?</i><b class="lo">▼</b></span><span class="gt sm">HIGH · LOW</span>`, '하이로우', '높을까 낮을까 · 맞힐수록 배수 UP · 언제든 챙기기', 'NEW')}
     ${gcard('slot', 'slot', `<span class="gslot"><svg viewBox="0 0 100 100"><use href="#sy-7"/></svg><svg viewBox="0 0 100 100"><use href="#sy-7"/></svg><svg viewBox="0 0 100 100"><use href="#sy-7"/></svg></span><span class="gt sm">GOLD RUSH 7</span>`, '골드 러시 7 슬롯', '5릴 10라인 · 프리스핀 2배 · 최대 2000배', 'NEW')}
     ${gcard('rps', 'rps', `<span class="grps"><em>✌️</em><em>✊</em><em>✋</em></span><span class="gt sm">짱깸뽀</span>`, '짱깸뽀 가위바위보', '이기면 램프 룰렛 · 최대 30배 · 비기면 다시', 'NEW')}
     ${gcard('crash', 'crs', `<span class="gcrash"><i style="background-image:url(${BBANG})"></i><em>🚀</em></span><span class="gt sm">ROCKET · x50</span>`, '떡상 로켓', '30초 회차 · 터지기 전에 착지 · 최대 50배', 'NEW')}
@@ -3941,6 +4031,179 @@ PAGES.blackjack = (v) => {
   loadLog(); paint();
 };
 
+// ───────────────────────── 하이로우 ─────────────────────────
+const HL_RANK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+const hlP = (r, dir) => (dir === 'hi' ? (14 - r) / 13 : r / 13);
+const hlStep = (r, dir) => Math.floor((0.98 / hlP(r, dir)) * 100) / 100;
+PAGES.hilo = (v) => {
+  const STEPS = [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000].filter((x) => x <= MAX_BET);
+  const QUICK = [1000, 5000, 10000, 50000, 100000, 500000, 1000000].filter((x) => x <= MAX_BET);
+  v.innerHTML = `
+  <div class="game-head"><h2>하이로우 <small>다음 카드가 높을까 낮을까 · 맞힐수록 배수 UP · 언제든 챙기기</small></h2><button class="btn sm" id="hlSnd"></button></div>
+  <div class="game-wrap">
+    <div>
+      <div class="hl-table" id="hlTable">
+        <div class="hl-sign"><span class="hi">HIGH</span><i>or</i><span class="lo">LOW</span></div>
+        <div class="hl-hist" id="hlHist"></div>
+        <div class="hl-stage">
+          <div class="hl-slot"><small>지금 카드</small><div class="hl-card" id="hlCur"></div></div>
+          <div class="hl-mid">
+            <div class="hl-mult"><small>현재 배수</small><b id="hlM">×1.00</b><span id="hlStreak">카드를 받아 시작하세요</span></div>
+          </div>
+          <div class="hl-slot"><small>다음 카드</small><div class="hl-card" id="hlNext"></div></div>
+        </div>
+        <div class="hl-play" id="hlPlay">
+          <div class="hl-guess">
+            <button class="hl-g hi" data-d="hi"><em>▲</em><span><b>높음</b><small>같은 숫자도 OK</small></span><i class="odd"></i></button>
+            <button class="hl-g lo" data-d="lo"><em>▼</em><span><b>낮음</b><small>같은 숫자도 OK</small></span><i class="odd"></i></button>
+          </div>
+          <div class="hl-acts"><button class="hl-skip" id="hlSkip">↻ 패스<small>카드만 바꾸기 · 무료</small></button><button class="hl-cash" id="hlCash">💰 챙기기<b id="hlCashV">0</b></button></div>
+        </div>
+        <div class="hl-betrow" id="hlBetRow">
+          <div class="hl-bet"><button class="hl-pm" id="hlDn">−</button><div><small>베팅 금액</small><b id="hlBet">0</b></div><button class="hl-pm" id="hlUp">+</button></div>
+          <div class="hl-quick">${QUICK.map((x) => `<button data-q="${x}">${shortWon(x)}</button>`).join('')}<button data-q="max">MAX</button></div>
+          <button class="hl-start" id="hlStart">카드 받기 <small>START</small></button>
+        </div>
+        <p class="hl-tip">키보드 <kbd>↑</kbd> 높음 · <kbd>↓</kbd> 낮음 · <kbd>Space</kbd> 시작/챙기기 · <kbd>S</kbd> 패스</p>
+        <div class="result-banner" id="banner"></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel"><h3>쉬운 규칙</h3><p style="color:var(--dim);font-size:12.5px;line-height:1.8">
+        금액을 정하고 <b>카드 받기</b>! 다음 카드가 지금 카드보다 <b>높을지 낮을지</b> 골라요. <b>같은 숫자</b>면 어느 쪽이든 맞힌 거예요. (A가 제일 낮고 K가 제일 높아요)<br>
+        맞히면 배수가 계속 곱해져요. 틀리면 그 판 끝.<br>
+        <b class="gold-t">한 번 이상 맞힌 뒤엔 언제든 챙기기</b>로 받을 수 있어요. 카드가 애매하면 <b>패스</b>로 무료로 바꿔요.<br>
+        배수 = 98% ÷ 맞힐 확률 · 최대 ×1,000</p></div>
+      <div class="panel" style="margin-top:12px"><h3>카드별 확률 · 배수</h3><table class="tbl hl-odds">
+        <tr><th>지금</th><th class="r">▲ 높음</th><th class="r">▼ 낮음</th></tr>
+        ${HL_RANK.map((k, i) => { const r = i + 1, f = (d) => (hlP(r, d) >= 1 ? '<span class="dimt">-</span>' : `${(hlP(r, d) * 100).toFixed(0)}% <b>×${hlStep(r, d).toFixed(2)}</b>`); return `<tr data-r="${r}"><td><b>${k}</b></td><td class="r">${f('hi')}</td><td class="r">${f('lo')}</td></tr>`; }).join('')}
+      </table></div>
+      <div class="panel" style="margin-top:12px"><h3>최근 기록</h3><table class="tbl" id="hlLog"></table></div>
+    </div>
+  </div>`;
+  let bet = Number(localStorage.getItem('bb_hilo_bet')) || 10000, live = null, busy = false, alive = true;
+  const tn = (...x) => SND.tone(...x);
+  const sfx = {
+    flip() { tn(2400, 0.03, 'square', 0.035); tn(700, 0.07, 'triangle', 0.06, 0.02, 1100); },
+    deal() { [0, 0.09, 0.18].forEach((at) => tn(1900, 0.03, 'square', 0.03, at)); },
+    win(n) { const b = 523 * Math.pow(1.06, Math.min(n, 14)); [1, 1.26, 1.5, 2].forEach((k, i) => tn(b * k, 0.12, 'square', 0.08, i * 0.07)); },
+    lose() { [440, 370, 311, 220].forEach((f, i) => tn(f, 0.22, 'triangle', 0.15, i * 0.13)); },
+    cash() { for (let i = 0; i < 10; i++) { tn(1318 + (i % 3) * 200, 0.07, 'square', 0.06, i * 0.07); } tn(2093, 0.4, 'triangle', 0.08, 0.72); },
+    tick() { tn(1200, 0.03, 'square', 0.04); },
+  };
+  const sndBtn = () => ($('#hlSnd').textContent = SND.on ? '🔊 소리 켜짐' : '🔇 소리 꺼짐');
+  sndBtn(); $('#hlSnd').onclick = () => { SND.toggle(); sndBtn(); };
+  const bigCard = (c, open = true) => { const e = c ? cardEl(c, 'hl-pc') : backCard(); e.classList.add('hl-pc'); if (c && open) e.classList.add('flip'); return e; };
+  const setCur = (c, anim) => { const box = $('#hlCur'); box.replaceChildren(bigCard(c, !anim)); if (anim && c) { const e = box.firstChild; requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('flip'))); } };
+  const setNext = () => $('#hlNext').replaceChildren(bigCard(null));
+  const paintHist = () => {
+    const h = live ? live.h.slice(-10) : [];
+    $('#hlHist').innerHTML = '';
+    h.forEach((c) => { const e = cardEl(c, 'hl-mini flip'); $('#hlHist').appendChild(e); });
+    if (!h.length) $('#hlHist').innerHTML = '<span class="hl-hint">지나간 카드가 여기 쌓여요</span>';
+  };
+  const paint = () => {
+    const on = !!live;
+    $('#hlTable').classList.toggle('on', on);
+    $('#hlPlay').classList.toggle('hide', !on); $('#hlBetRow').classList.toggle('hide', on);
+    $('#hlBet').textContent = fmt(bet);
+    $$('.hl-quick [data-q]', v).forEach((b) => b.classList.toggle('on', Number(b.dataset.q) === bet));
+    $('#hlStart').disabled = busy || bet > me.balance; $('#hlDn').disabled = busy || bet <= STEPS[0]; $('#hlUp').disabled = busy || bet >= STEPS[STEPS.length - 1];
+    const m = on ? live.m : 1;
+    $('#hlM').textContent = `×${m.toFixed(2)}`;
+    $('#hlStreak').innerHTML = on ? (live.n ? `<b>${live.n}연속</b> 성공 중!` : '높을까? 낮을까?') : bet > me.balance ? '<span class="lose-t">보유머니가 부족해요</span>' : '카드를 받아 시작하세요';
+    $('#hlCashV').textContent = on ? fmt(Math.floor(live.bet * m)) : '0';
+    $('#hlCash').disabled = !on || busy || live.n < 1; $('#hlCash').classList.toggle('ready', on && !busy && live.n >= 1);
+    $('#hlSkip').disabled = !on || busy;
+    $$('.hl-g', v).forEach((b) => {
+      const d = b.dataset.d, ok = on && !busy && hlP(live.c.r, d) < 1;
+      b.disabled = !ok;
+      b.querySelector('.odd').innerHTML = on ? (hlP(live.c.r, d) >= 1 ? '무조건 맞음 · 선택 불가' : `${(hlP(live.c.r, d) * 100).toFixed(1)}% · <b>×${hlStep(live.c.r, d).toFixed(2)}</b> → ×${Math.min(1000, Math.floor(live.m * hlStep(live.c.r, d) * 100) / 100).toFixed(2)}`) : '';
+    });
+    $$('.hl-odds tr[data-r]', v).forEach((tr) => tr.classList.toggle('cur', on && Number(tr.dataset.r) === live.c.r));
+  };
+  const setBet = (x) => { if (live || busy) return; bet = Math.max(1000, Math.min(MAX_BET, Math.floor(x / 1000) * 1000)); if (bet > me.balance && me.balance >= 1000) bet = Math.floor(me.balance / 1000) * 1000; localStorage.setItem('bb_hilo_bet', String(bet)); SND.unlock(); sfx.tick(); paint(); };
+  $('#hlDn').onclick = () => { const i = STEPS.findIndex((s) => s >= bet); setBet(STEPS[Math.max(0, (i < 0 ? STEPS.length : i) - 1)]); };
+  $('#hlUp').onclick = () => { const i = STEPS.findIndex((s) => s > bet); setBet(STEPS[i < 0 ? STEPS.length - 1 : i]); };
+  $$('.hl-quick [data-q]', v).forEach((b) => (b.onclick = () => setBet(b.dataset.q === 'max' ? Math.min(MAX_BET, me.balance) : Number(b.dataset.q))));
+  const pop = (txt, cls) => { const e = document.createElement('div'); e.className = 'hl-pop ' + (cls || ''); e.innerHTML = txt; $('#hlTable').appendChild(e); setTimeout(() => e.remove(), 1300); };
+  async function start() {
+    if (busy || live) return;
+    if (bet > me.balance) return toast('보유머니가 부족합니다. 금액을 낮추거나 충전 신청하세요.', 'err');
+    SND.unlock(); busy = true; paint();
+    try {
+      const r = await api('/api/hilo/start', { amount: bet });
+      setBal(r.balance); live = r.playing; sfx.deal(); setCur(live.c, true); setNext(); paintHist();
+      await sleep(550);
+    } catch (e) { toast(e.message, 'err'); }
+    busy = false; paint();
+  }
+  async function guess(d) {
+    if (busy || !live || hlP(live.c.r, d) >= 1) return;
+    SND.unlock(); busy = true; paint();
+    $$('.hl-g', v).forEach((b) => b.classList.toggle('pick', b.dataset.d === d));
+    let r;
+    try { r = await api('/api/hilo/guess', { dir: d }); } catch (e) { toast(e.message, 'err'); busy = false; $$('.hl-g', v).forEach((b) => b.classList.remove('pick')); paint(); return; }
+    if (!alive) return;
+    const nx = $('#hlNext').firstChild; nx.replaceWith(bigCard(r.c, false)); const ne = $('#hlNext').firstChild;
+    sfx.flip(); requestAnimationFrame(() => requestAnimationFrame(() => ne.classList.add('flip')));
+    await sleep(650); if (!alive) return;
+    $$('.hl-g', v).forEach((b) => b.classList.remove('pick'));
+    if (r.out === 'bust') {
+      sfx.lose(); ne.classList.add('bad'); $('#hlTable').classList.add('bust'); pop(`꽝! <small>${HL_RANK[r.c.r - 1]} 나옴</small>`, 'bad');
+      setBal(r.balance);
+      await sleep(1500); if (!alive) return;
+      $('#hlTable').classList.remove('bust'); live = null; setCur(null); setNext(); paintHist(); busy = false; paint(); loadLog();
+      return;
+    }
+    if (r.out === 'cash') { live = { ...live, m: r.m, n: r.n }; return cashed(r); }
+    sfx.win(r.n); ne.classList.add('good'); pop(`×${r.m.toFixed(2)}`, 'good');
+    $('#hlM').classList.remove('bump'); void $('#hlM').offsetWidth; $('#hlM').classList.add('bump');
+    live = { ...live, c: r.c, h: r.h, m: r.m, n: r.n };
+    await sleep(450); if (!alive) return;
+    setCur(live.c); setNext(); paintHist(); busy = false; paint();
+  }
+  async function skip() {
+    if (busy || !live) return;
+    busy = true; paint();
+    try { const r = await api('/api/hilo/skip', {}); live = { ...live, c: r.c, h: r.h }; sfx.deal(); setCur(live.c, true); paintHist(); await sleep(500); } catch (e) { toast(e.message, 'err'); }
+    busy = false; paint();
+  }
+  async function cash() {
+    if (busy || !live || live.n < 1) return;
+    busy = true; paint();
+    try { const r = await api('/api/hilo/cash', {}); await cashed(r); } catch (e) { toast(e.message, 'err'); busy = false; paint(); }
+  }
+  async function cashed(r) {
+    sfx.cash(); setBal(r.balance);
+    banner($('#banner'), `<span style="color:${r.m >= 10 ? '#ffd166' : '#6ee7a8'}">${r.m >= 50 ? 'JACKPOT!!' : r.m >= 10 ? 'BIG WIN!' : 'WIN!'}</span><small>${r.n}연속 · ×${r.m.toFixed(2)} · +${fmt(r.pay)}</small>`, 2000);
+    $('#hlTable').classList.add('won');
+    await sleep(1600); if (!alive) return;
+    $('#hlTable').classList.remove('won'); live = null; setCur(null); setNext(); paintHist(); busy = false; paint(); loadLog();
+  }
+  $$('.hl-g', v).forEach((b) => (b.onclick = () => guess(b.dataset.d)));
+  $('#hlStart').onclick = start; $('#hlSkip').onclick = skip; $('#hlCash').onclick = cash;
+  const onKey = (e) => {
+    if (!v.isConnected || e.repeat || (e.target.closest && e.target.closest('input,textarea,select'))) return;
+    if (e.key === 'ArrowUp') { e.preventDefault(); if (live) guess('hi'); else $('#hlUp').click(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); if (live) guess('lo'); else $('#hlDn').click(); }
+    else if (e.code === 'Space') { e.preventDefault(); if (live) cash(); else start(); }
+    else if (e.key === 's' || e.key === 'S') { if (live) skip(); }
+  };
+  document.addEventListener('keydown', onKey);
+  const loadLog = () => api('/api/history').then((hs) => {
+    if (!alive) return;
+    const log = hs.filter((x) => x.game === 'hilo' && x.status === 'settled').slice(0, 10);
+    $('#hlLog').innerHTML = log.length ? `<tr><th>결과</th><th class="r">베팅</th><th class="r">손익</th></tr>` + log.map((x) => {
+      const p = x.payout - x.stake;
+      return `<tr><td>${resultText('hilo', x.result)}</td><td class="r num">${fmt(x.stake)}</td><td class="r num ${p > 0 ? 'win-t' : p < 0 ? 'lose-t' : ''}">${p > 0 ? '+' : ''}${fmt(p)}</td></tr>`;
+    }).join('') : '<tr><td style="color:var(--dim)">아직 기록이 없습니다.</td></tr>';
+  }).catch(() => {});
+  cleanup.push(() => { alive = false; document.removeEventListener('keydown', onKey); });
+  setCur(null); setNext(); paintHist(); paint();
+  api('/api/hilo').then((r) => { if (!alive) return; setBal(r.balance); if (r.playing) { live = r.playing; setCur(live.c); paintHist(); } paint(); }).catch(() => {});
+  loadLog();
+};
 // ───────────────────────── 슬롯머신 골드 러시 7 ─────────────────────────
 // 그림은 전부 직접 그린 SVG · 결과는 서버가 정하고 화면은 그 결과대로 릴을 멈춤
 const SLOT_C = {
