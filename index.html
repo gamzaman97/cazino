@@ -1636,8 +1636,8 @@ button.bj-spot:not(:disabled):hover{border-color:#ffd166;box-shadow:inset 0 0 0 
 .cl-lamp{position:absolute;width:11%;aspect-ratio:1/1;margin:-5.5% 0 0 -5.5%;display:flex;align-items:center;justify-content:center}
 .cl-lamp i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2a2d34,#15171c 70%);border:1px solid rgba(201,164,92,.5);transition:background .06s,box-shadow .06s}
 .cl-lamp b{position:relative;font-family:'Courier New',ui-monospace,monospace;font-weight:700;font-size:clamp(12px,3vw,18px);color:rgba(239,230,210,.75)}
-.cl-lamp.v7 b{color:#e7b7ff}.cl-lamp.v20 b{color:var(--amber)}
-.cl-lamp.v20 i{border-color:var(--amber);box-shadow:0 0 10px rgba(255,181,71,.25)}
+.cl-lamp.v5 b{color:#9fe0ff}.cl-lamp.v10 b{color:#e7b7ff}.cl-lamp.v30 b{color:var(--amber)}
+.cl-lamp.v30 i{border-color:var(--amber);box-shadow:0 0 10px rgba(255,181,71,.25)}
 .cl-lamp.idle i{background:radial-gradient(circle at 40% 35%,#3a3428,#1c1a16 70%)}
 .cl-lamp.on i,.cl-lamp.hit i{background:radial-gradient(circle at 40% 35%,#fff4d6,#ffc76a 50%,#e0891a);border-color:#ffe2a8;box-shadow:0 0 16px rgba(255,181,71,.9),0 0 34px rgba(255,181,71,.45)}
 .cl-lamp.on b,.cl-lamp.hit b{color:#1a1208}
@@ -1706,6 +1706,106 @@ button.bj-spot:not(:disabled):hover{border-color:#ffd166;box-shadow:inset 0 0 0 
 .ntag.f_galaxy{border:2px solid transparent;background:radial-gradient(1px 1px at 20% 40%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),linear-gradient(120deg,#2a0f5c,#0d1a5c,#5c0f4e) padding-box,linear-gradient(90deg,#a36bff,#3d8bff,#ff4dd2,#a36bff) border-box;background-size:auto,auto,200% 100%,200% 100%;animation:rbw 3s linear infinite;box-shadow:0 0 14px rgba(163,107,255,.6)}
 .ntag.f_shadow{border-color:#000;background:radial-gradient(ellipse at 50% 50%,rgba(120,0,180,.35),rgba(0,0,0,.8));box-shadow:0 0 0 2px #3a005a,0 0 18px 4px rgba(90,0,150,.9),0 0 30px 6px rgba(0,0,0,.9);animation:dark 1.8s ease-in-out infinite}
 @keyframes dark{50%{box-shadow:0 0 0 2px #7a00c0,0 0 26px 8px rgba(140,0,220,.9),0 0 40px 10px rgba(0,0,0,.9)}}
+/* ═════════ 슬롯머신 골드 러시 7 ═════════ */
+.art.slot{background:radial-gradient(circle at 50% 40%,#5a2a00,#1d0d02 60%,#080401)}
+.gslot{display:flex;gap:2px;margin-bottom:6px}
+.gslot svg{width:34px;height:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));animation:grps 1.3s ease-in-out infinite}
+.gslot svg:nth-child(2){animation-delay:.15s}.gslot svg:nth-child(3){animation-delay:.3s}
+.sl-cab{--gold:#d9b25f;position:relative;padding:16px 16px 18px;border-radius:24px;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(120% 60% at 50% 0,rgba(255,190,80,.16),transparent 60%),linear-gradient(180deg,#1b1309,#0c0905 55%,#070503);
+  border:1px solid rgba(217,178,95,.7);box-shadow:inset 0 0 0 5px #0b0805,inset 0 0 0 6px rgba(217,178,95,.3),0 30px 70px rgba(0,0,0,.6),0 0 40px rgba(255,170,40,.08)}
+.sl-cab.shine{animation:slShine .4s 8 alternate}
+@keyframes slShine{to{box-shadow:inset 0 0 0 5px #0b0805,inset 0 0 0 6px #ffd36b,0 0 80px rgba(255,200,80,.55)}}
+.sl-cab.fsmode{background:radial-gradient(120% 60% at 50% 0,rgba(255,79,207,.22),transparent 60%),linear-gradient(180deg,#1c0a22,#0c0612 55%,#06030a);border-color:#ff7ad9}
+.sl-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 12px}
+.sl-logo{display:flex;align-items:center;gap:6px}
+.sl-logo svg{width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(255,60,60,.6));animation:slLogo 2.4s ease-in-out infinite}
+@keyframes slLogo{50%{transform:rotate(-6deg) scale(1.08)}}
+.sl-logo .g{font-size:clamp(22px,5vw,32px);font-weight:900;letter-spacing:.12em;background:linear-gradient(180deg,#fff6d0,#f4c349 50%,#a8701c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.sl-max{font-size:10px;letter-spacing:.2em;color:rgba(255,236,200,.6);text-align:right}
+.sl-max b{display:block;font-size:18px;letter-spacing:.05em;color:#ffd36b;text-shadow:0 0 10px rgba(255,200,80,.6)}
+.sl-fs{min-height:0;text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;color:#ffd9f6}
+.sl-fs:not(:empty){padding:6px;margin-bottom:8px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,79,207,.35),transparent);animation:blinkSoft 1.2s infinite}
+.sl-fs b{color:#fff}.sl-fs em{font-style:normal;color:#ffd36b;font-weight:900}
+@keyframes blinkSoft{50%{opacity:.75}}
+.sl-screen{position:relative;display:grid;grid-template-columns:22px 1fr 22px;gap:6px;align-items:stretch;padding:10px 6px;border-radius:16px;
+  background:linear-gradient(180deg,#2a1c0b,#120c05);border:1px solid rgba(217,178,95,.55);box-shadow:inset 0 0 0 3px #0b0805,inset 0 0 30px rgba(0,0,0,.8)}
+.sl-lnum{display:flex;flex-direction:column;justify-content:space-around}
+.sl-lnum i{font-style:normal;display:grid;place-items:center;width:20px;height:16px;border-radius:5px;font-size:9.5px;font-weight:800;color:#120c05;background:var(--c);opacity:.35;transition:opacity .15s,transform .15s}
+.sl-lnum i.on{opacity:1;transform:scale(1.2);box-shadow:0 0 10px var(--c)}
+.sl-reels{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.sl-reel{position:relative;aspect-ratio:1/3;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#0d0f16 0,#1d2130 18%,#262b3d 50%,#1d2130 82%,#0d0f16 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 12px 16px -8px rgba(0,0,0,.9),inset 0 -12px 16px -8px rgba(0,0,0,.9)}
+.sl-reel::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 16%,transparent 84%,rgba(0,0,0,.55))}
+.sl-reel.tease{box-shadow:inset 0 0 0 2px #ff7ad9,0 0 22px rgba(255,79,207,.75)}
+.sl-strip{will-change:transform}
+.sl-strip.blur .sl-cell svg{filter:blur(1.6px) brightness(1.1)}
+.sl-cell{aspect-ratio:1/1;display:grid;place-items:center;padding:12%;transition:opacity .2s,filter .2s}
+.sl-cell svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
+.sl-cell.dim{opacity:.28;filter:saturate(.4)}
+.sl-cell.win svg{animation:slWin .55s ease-in-out infinite alternate}
+.sl-cell.win{background:radial-gradient(circle,rgba(255,211,107,.28),transparent 70%)}
+@keyframes slWin{to{transform:scale(1.13);filter:drop-shadow(0 0 10px rgba(255,220,120,.95)) drop-shadow(0 4px 5px rgba(0,0,0,.55))}}
+.sl-cell.s-S.land svg{animation:slLand .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slLand{from{transform:scale(.4) rotate(-40deg)}}
+.sl-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sl-lines .ln{filter:drop-shadow(0 0 4px rgba(0,0,0,.9));stroke-dasharray:1400;stroke-dashoffset:1400;animation:lnDraw .45s ease-out forwards;opacity:.95}
+@keyframes lnDraw{to{stroke-dashoffset:0}}
+.sl-big{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;z-index:5;
+  background:radial-gradient(circle,rgba(40,20,0,.75),rgba(0,0,0,.88));backdrop-filter:blur(2px);text-align:center;pointer-events:none}
+.sl-big.show{display:flex;animation:bwIn .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes bwIn{from{transform:scale(.6);opacity:0}}
+.sl-big .bw-t{font-size:clamp(34px,9vw,64px);font-weight:900;letter-spacing:.06em;background:linear-gradient(180deg,#fffbe6,#ffd34d 45%,#d4801a 55%,#fff0a8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #5a2c00) drop-shadow(0 0 18px rgba(255,200,60,.6));animation:bwT .6s ease-in-out infinite alternate}
+@keyframes bwT{to{transform:scale(1.06)}}
+.sl-big .bw-n{font-family:'Courier New',ui-monospace,monospace;font-size:clamp(26px,6.5vw,44px);font-weight:900;color:#fff;text-shadow:0 0 14px rgba(255,220,120,.9)}
+.sl-big .bw-x{margin-top:4px;font-size:14px;letter-spacing:.2em;color:#ffd36b}
+.sl-big.mega .bw-t{background:linear-gradient(180deg,#fff,#8ef3ff 45%,#2a7cff 55%,#d8fbff);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 0 #062a6a) drop-shadow(0 0 22px rgba(90,200,255,.8))}
+.sl-big.epic .bw-t{background:linear-gradient(180deg,#fff,#ff9ff0 40%,#b4258f 55%,#ffd9f6);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 0 #4a0640) drop-shadow(0 0 26px rgba(255,90,220,.9))}
+.sl-big.fs .bw-t{background:linear-gradient(180deg,#fff,#ff9ff0 45%,#c02fa8 60%,#ffd9f6);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 0 #4a0640) drop-shadow(0 0 20px rgba(255,90,220,.8))}
+.sl-coin{position:absolute;top:-30px;width:22px;height:22px;border-radius:50%;z-index:6;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#fff7cf,#f7c948 45%,#a86b10);box-shadow:inset 0 0 0 2px rgba(122,74,8,.7);animation:coinFall linear forwards}
+@keyframes coinFall{to{transform:translateY(520px) rotate(var(--r));opacity:.2}}
+.sl-msg{text-align:center;min-height:1.6em;margin:12px 0 10px;font-size:13.5px;color:rgba(255,236,200,.75)}
+.sl-msg b{color:#fff}
+.sl-ctrl{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"win spin bet" "opts opts opts";gap:12px 14px;align-items:center}
+.sl-ctrl>.sl-disp{grid-area:win}.sl-betbox{grid-area:bet}.sl-spin{grid-area:spin}.sl-opts{grid-area:opts}
+.sl-disp{background:#060403;border:1px solid rgba(217,178,95,.4);border-radius:12px;padding:6px 12px;text-align:center;box-shadow:inset 0 0 14px rgba(0,0,0,.9)}
+.sl-disp small{display:block;font-size:9.5px;letter-spacing:.22em;color:rgba(255,236,200,.5)}
+.sl-disp b{display:block;font-family:'Courier New',ui-monospace,monospace;font-size:clamp(18px,4.2vw,24px);color:#ffd36b;text-shadow:0 0 8px rgba(255,200,80,.5)}
+.sl-disp span{font-size:10px;color:rgba(255,236,200,.5)}
+.sl-betbox{display:flex;align-items:center;gap:6px}
+.sl-betbox .sl-disp{min-width:110px}.sl-betbox .sl-disp b{color:#fff}
+.sl-pm{width:36px;height:36px;border-radius:50%;border:1px solid rgba(217,178,95,.7);background:#0c0905;color:#ffd36b;font-size:20px;cursor:pointer}
+.sl-pm:disabled{opacity:.35;cursor:default}
+.sl-spin{position:relative;width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;color:#3a1d00;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  background:radial-gradient(circle at 40% 30%,#fff6c8,#ffcf3f 40%,#e08a12 75%,#8a4a00);
+  box-shadow:0 0 0 4px #0b0805,0 0 0 6px rgba(217,178,95,.85),0 8px 0 5px #2a1500,0 14px 26px rgba(0,0,0,.6),0 0 30px rgba(255,190,60,.35),inset 0 3px 2px rgba(255,255,255,.7);transition:transform .08s,box-shadow .08s}
+.sl-spin svg{width:36px;height:36px}.sl-spin span{font-size:12px;font-weight:900;letter-spacing:.15em}
+.sl-spin:active:not(:disabled){transform:translateY(5px);box-shadow:0 0 0 4px #0b0805,0 0 0 6px rgba(217,178,95,.85),0 3px 0 5px #2a1500,inset 0 3px 2px rgba(255,255,255,.6)}
+.sl-spin:not(.busy){animation:spinGlow 1.6s ease-in-out infinite}
+@keyframes spinGlow{50%{box-shadow:0 0 0 4px #0b0805,0 0 0 6px #ffe08a,0 8px 0 5px #2a1500,0 14px 26px rgba(0,0,0,.6),0 0 46px rgba(255,200,60,.7),inset 0 3px 2px rgba(255,255,255,.7)}}
+.sl-spin.busy svg{animation:spinIco .6s linear infinite}
+@keyframes spinIco{to{transform:rotate(360deg)}}
+.sl-spin:disabled{filter:saturate(.5) brightness(.75);cursor:default}
+.sl-opts{display:flex;justify-content:center;gap:8px}
+.sl-opts button{padding:7px 16px;border-radius:999px;border:1px solid rgba(217,178,95,.45);background:transparent;color:rgba(255,236,200,.8);font-weight:700;font-size:12px;cursor:pointer;letter-spacing:.05em}
+.sl-opts button.on{background:linear-gradient(180deg,#ffe08a,#d9962b);color:#2a1500;border-color:#ffe08a}
+.sl-paytbl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.sl-paytbl .pt{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;background:rgba(255,255,255,.04)}
+.sl-paytbl .pt.wide{grid-column:span 2}
+.sl-paytbl svg{width:46px;height:46px;flex:none}
+.sl-paytbl b{display:block;font-size:13px;margin-bottom:2px}
+.sl-paytbl span{display:block;font-size:12px;color:var(--dim)}.sl-paytbl em{font-style:normal;color:#ffd36b;font-weight:700}
+.sl-paylines{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.sl-paylines div{text-align:center}.sl-paylines svg{width:100%}.sl-paylines small{color:var(--dim);font-size:10px}
+.sl-autos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.sl-autos .btn{display:flex;flex-direction:column;align-items:center;padding:10px 0}.sl-autos small{font-size:10px;opacity:.8}
+@media (max-width:560px){.sl-ctrl{grid-template-columns:1fr auto;grid-template-areas:"win spin" "bet spin" "opts opts"}.sl-betbox{justify-content:space-between}.sl-betbox .sl-disp{flex:1}.sl-screen{grid-template-columns:14px 1fr 14px;gap:4px;padding:8px 4px}.sl-lnum i{width:14px;height:12px;font-size:7.5px}}
+/* 베팅내역 페이지 나누기 */
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.pager button{min-width:36px;padding:6px 10px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:var(--text,#e8e8ee);font-weight:600;font-size:13px;cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--gold,#d9b25f)}
+.pager button.on{background:linear-gradient(180deg,#f5d27a,#c8961e);color:#1a1206;border-color:transparent}
+.pager button:disabled{opacity:.35;cursor:default}
 </style>
 </head>
 <body>
@@ -1736,6 +1836,7 @@ button.bj-spot:not(:disabled):hover{border-color:#ffd166;box-shadow:inset 0 0 0 
       <a href="#/baccarat" data-r="baccarat">바카라</a>
       <a href="#/roulette" data-r="roulette">룰렛</a>
       <a href="#/blackjack" data-r="blackjack">블랙잭</a>
+      <a href="#/slot" data-r="slot" class="nav-ev">슬롯</a>
       <a href="#/rps" data-r="rps" class="nav-ev">짱깸뽀</a>
       <a href="#/crash" data-r="crash" class="nav-ev">떡상 로켓</a>
       <a href="#/mole" data-r="mole" class="nav-ev">상철이형의 복수</a>
@@ -1850,8 +1951,8 @@ const SHOP_C = [
 ].map(([id, type, name, price, lv]) => ({ id, type, name, price, lv }));
 // 업적 칭호 이름 · 등급 (조건은 서버가 알려줌 · 히든은 달성 전까지 비밀)
 const ACH_C = [['a_first', '카지노 입문', 1], ['a_regular', '단골손님', 1], ['a_ghost', '카지노 지박령', 3], ['a_bet1', '억대 플레이어', 2], ['a_bet10', '10억 큰손', 3],
-  ['a_bac', '바카라 귀신', 2], ['a_rl', '룰렛 중독자', 2], ['a_bj', '블랙잭 마스터', 2], ['a_rps', '짱깸뽀 장인', 2], ['a_crash', '로켓 조종사', 2], ['a_mole', '복수의 화신', 2], ['a_mini', '미니게임 러버', 2],
-  ['h_bj21', '천운의 21', 4], ['h_rps20', '짱깸뽀 잭팟', 4], ['h_space', '우주 비행사', 4], ['h_perfect', '퍼펙트 복수', 4], ['h_tie', '타이 사냥꾼', 4], ['h_allin', '간 큰 놈', 4],
+  ['a_bac', '바카라 귀신', 2], ['a_rl', '룰렛 중독자', 2], ['a_bj', '블랙잭 마스터', 2], ['a_rps', '짱깸뽀 장인', 2], ['a_slot', '슬롯 중독자', 2], ['a_crash', '로켓 조종사', 2], ['a_mole', '복수의 화신', 2], ['a_mini', '미니게임 러버', 2],
+  ['h_bj21', '천운의 21', 4], ['h_rps20', '짱깸뽀 잭팟', 4], ['h_slot', '골드 러시', 4], ['h_space', '우주 비행사', 4], ['h_perfect', '퍼펙트 복수', 4], ['h_tie', '타이 사냥꾼', 4], ['h_allin', '간 큰 놈', 4],
   ['h_x50', '인생 역전', 4], ['h_donor', '기부천사', 4], ['h_copy', '돈 복사기', 4]].map(([id, name, tier]) => ({ id, type: 'title', name, tier, ach: true }));
 const SHOP_ITEM = Object.fromEntries(SHOP_C.concat(ACH_C).map((x) => [x.id, x]));
 const lvNeedC = (lv) => 50 * lv * (lv - 1);
@@ -1898,7 +1999,7 @@ function levelUp(lv) {
   setTimeout(() => el.classList.add('out'), 3200); setTimeout(() => el.remove(), 4000);
 }
 
-const GAME_NAMES = { baccarat: '바카라', roulette: '룰렛', blackjack: '블랙잭', mole: '상철이형의 복수 시간', crash: '떡상 로켓', rps: '짱깸뽀', angel: '현준 vs 상철', boxing: 'KO 복싱', jump: '슈퍼 점프', ladder1: '별다리 1분', ladder3: '별다리 3분' };
+const GAME_NAMES = { baccarat: '바카라', roulette: '룰렛', blackjack: '블랙잭', mole: '상철이형의 복수 시간', crash: '떡상 로켓', rps: '짱깸뽀', slot: '골드 러시 7', angel: '현준 vs 상철', boxing: 'KO 복싱', jump: '슈퍼 점프', ladder1: '별다리 1분', ladder3: '별다리 3분' };
 const GAME_LIST = Object.keys(GAME_NAMES).filter((k) => k !== 'ladder3'); // 별다리 3분은 종료 (예전 기록 이름 표시용으로만 남김)
 const KEY_LABEL = {
   player: '플레이어', banker: '뱅커', tie: '타이', ppair: 'P페어', bpair: 'B페어',
@@ -1918,6 +2019,7 @@ function resultText(game, g) {
   if (game === 'angel') return ({ hj: '현준 승', sc: '상철 승' }[g.winner] || '-');
   if (game === 'boxing') return g.winner ? ` ${g.ko}R KO승` : '-';
   if (game === 'roulette') return g.n == null ? '-' : `${g.n} ${g.n === 0 ? '초록' : RL_RED_SET.has(g.n) ? '빨강' : '검정'}`;
+  if (game === 'slot') return g.x ? `x${g.x}${g.fs ? ` · 프리스핀 ${g.fs}회` : ''}` : (g.fs ? `프리스핀 ${g.fs}회` : '꽝');
   if (game === 'rps') return g.out ? `${RPS_EMO[g.h]} vs ${RPS_EMO[g.m]} · ${g.out === 'win' ? `승 x${g.mult}` : '패'}${g.draws ? ` (비김 ${g.draws})` : ''}` : '-';
   if (game === 'crash') return g.crash ? (g.cash ? `${g.cash}배 착지 · ${g.crash}배 펑` : `${g.crash}배에 펑`) : '-';
   if (game === 'mole') return g.max ? `점수 ${g.score}/${g.max} · x${g.mult}` : '-';
@@ -2057,7 +2159,7 @@ let liveSeen = null;
 async function loadTicker() {
   try {
     const live = await api('/api/live');
-    const base = ['<span>✊ 신작 <b>짱깸뽀</b> · 가위바위보 이기면 램프 룰렛 최대 <b>20배</b></span>', '<span>🚀 신작 <b>떡상 로켓</b> · 터지기 전에 착지하면 최대 <b>50배</b></span>', '<span>🔨 신작 <b>상철이형의 복수 시간</b> · 20초 동안 많이 때리면 최대 <b>3배</b></span>', '<span>⭐ 베팅할수록 <b>경험치</b>가 쌓여서 레벨 UP</span>',
+    const base = ['<span>🎰 신작 <b>골드 러시 7</b> 슬롯 · 보너스 3개면 <b>프리스핀</b> · 최대 <b>2000배</b></span>', '<span>✊ 신작 <b>짱깸뽀</b> · 가위바위보 이기면 램프 룰렛 최대 <b>30배</b></span>', '<span>🚀 신작 <b>떡상 로켓</b> · 터지기 전에 착지하면 최대 <b>50배</b></span>', '<span>🔨 신작 <b>상철이형의 복수 시간</b> · 20초 동안 많이 때리면 최대 <b>3배</b></span>', '<span>⭐ 베팅할수록 <b>경험치</b>가 쌓여서 레벨 UP</span>',
       '<span>🛍 <b>상점</b>에서 칭호 · 닉네임 테두리 교환</span>', '<span>💰 충전은 위쪽 <b>충전</b> 버튼으로 신청 → 관리자 승인</span>'];
     const items = live.map((e) => `<span class="lv">${liveText(e)}</span>`);
     $('#ticker').innerHTML = (items.length ? items.concat(base.slice(0, 2)) : base).join('');
@@ -2441,7 +2543,8 @@ PAGES.home = async (v) => {
   v.innerHTML = `
   <div class="sec-title">실시간 미니게임</div>
   <div class="games">
-    ${gcard('rps', 'rps', `<span class="grps"><em>✌️</em><em>✊</em><em>✋</em></span><span class="gt sm">짱깸뽀</span>`, '짱깸뽀 가위바위보', '이기면 램프 룰렛 · 최대 20배 · 비기면 다시', 'NEW')}
+    ${gcard('slot', 'slot', `<span class="gslot"><svg viewBox="0 0 100 100"><use href="#sy-7"/></svg><svg viewBox="0 0 100 100"><use href="#sy-7"/></svg><svg viewBox="0 0 100 100"><use href="#sy-7"/></svg></span><span class="gt sm">GOLD RUSH 7</span>`, '골드 러시 7 슬롯', '5릴 10라인 · 프리스핀 2배 · 최대 2000배', 'NEW')}
+    ${gcard('rps', 'rps', `<span class="grps"><em>✌️</em><em>✊</em><em>✋</em></span><span class="gt sm">짱깸뽀</span>`, '짱깸뽀 가위바위보', '이기면 램프 룰렛 · 최대 30배 · 비기면 다시', 'NEW')}
     ${gcard('crash', 'crs', `<span class="gcrash"><i style="background-image:url(${BBANG})"></i><em>🚀</em></span><span class="gt sm">ROCKET · x50</span>`, '떡상 로켓', '30초 회차 · 터지기 전에 착지 · 최대 50배', 'NEW')}
     ${gcard('mole', 'mol', `<span class="gmole"><i style="background-image:url(${BBANG})"></i></span><span class="gt sm">REVENGE TIME</span>`, '상철이형의 복수 시간', '20초 실력 게임 · 점수에 따라 최대 3배', 'NEW')}
     ${gcard('baccarat', 'bac', '<span class="gt">BACCARAT</span><span class="gs">PLAYER · BANKER</span>', '바카라', '40초 회차 · 타이 8배 · 페어 11배', 'LIVE')}
@@ -3822,6 +3925,277 @@ PAGES.blackjack = (v) => {
   loadLog(); paint();
 };
 
+// ───────────────────────── 슬롯머신 골드 러시 7 ─────────────────────────
+// 그림은 전부 직접 그린 SVG · 결과는 서버가 정하고 화면은 그 결과대로 릴을 멈춤
+const SLOT_C = {
+  name: { W: '와일드', S: '보너스', 7: '골드 세븐', D: '다이아몬드', B: '트리플 바', L: '황금종', G: '포도', M: '레몬', C: '체리' },
+  pay: { W: [30, 120, 1000], 7: [25, 100, 500], D: [15, 60, 250], B: [10, 40, 150], L: [6, 20, 80], G: [4, 12, 50], M: [3, 8, 30], C: [2, 6, 25] },
+  scat: { 3: [2, 9], 4: [10, 12], 5: [50, 20] },
+  lines: [[1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [2, 2, 2, 2, 2], [0, 1, 2, 1, 0], [2, 1, 0, 1, 2], [0, 0, 1, 2, 2], [2, 2, 1, 0, 0], [1, 0, 0, 0, 1], [1, 2, 2, 2, 1], [1, 0, 1, 2, 1]],
+  colors: ['#ffd34d', '#4dd2ff', '#ff6b9a', '#7dff8a', '#c08bff', '#ff9f43', '#5effe0', '#ff5e5e', '#a3b8ff', '#f6ff6b'],
+  fill: 'CCCMMMGGGLLLBBDD77WS'.split(''),
+  steps: [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000],
+};
+const SLOT_SVG = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="sg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7cf"/><stop offset=".42" stop-color="#f7c948"/><stop offset=".58" stop-color="#d4912a"/><stop offset="1" stop-color="#7d4f0e"/></linearGradient>
+  <linearGradient id="sg-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".45" stop-color="#ec1f35"/><stop offset="1" stop-color="#6d0410"/></linearGradient>
+  <linearGradient id="sg-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0ffff"/><stop offset=".45" stop-color="#5fe3ff"/><stop offset="1" stop-color="#1450b8"/></linearGradient>
+  <radialGradient id="sg-grape" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e7c2ff"/><stop offset=".45" stop-color="#8d3ae0"/><stop offset="1" stop-color="#2b0754"/></radialGradient>
+  <radialGradient id="sg-lemon" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffe03a"/><stop offset="1" stop-color="#c08a00"/></radialGradient>
+  <radialGradient id="sg-cherry" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb0b0"/><stop offset=".45" stop-color="#e3102b"/><stop offset="1" stop-color="#5c0010"/></radialGradient>
+  <radialGradient id="sg-bonus" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe8fb"/><stop offset=".45" stop-color="#ff4fcf"/><stop offset="1" stop-color="#4a0b85"/></radialGradient>
+  <linearGradient id="sg-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9dff8a"/><stop offset="1" stop-color="#1d7a2a"/></linearGradient>
+</defs>
+<symbol id="sy-7" viewBox="0 0 100 100"><path d="M18 14H84V27L52 88H29L60 29H18Z" fill="url(#sg-red)" stroke="url(#sg-gold)" stroke-width="5" stroke-linejoin="round"/><path d="M24 20H76" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="sy-D" viewBox="0 0 100 100"><path d="M50 90L8 38L26 14H74L92 38Z" fill="url(#sg-cyan)" stroke="#e8fdff" stroke-width="3" stroke-linejoin="round"/><path d="M8 38H92M26 14L38 38L50 14L62 38L74 14M38 38L50 90L62 38" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/><path d="M28 18L36 34L20 34Z" fill="#fff" fill-opacity=".45"/><path d="M80 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/></symbol>
+<symbol id="sy-B" viewBox="0 0 100 100"><g font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" text-anchor="middle">${[12, 39, 66].map((y) => `<rect x="8" y="${y}" width="84" height="22" rx="6" fill="#16110a" stroke="url(#sg-gold)" stroke-width="3.5"/><text x="50" y="${y + 16.5}" fill="url(#sg-gold)" letter-spacing="3">BAR</text>`).join('')}</g></symbol>
+<symbol id="sy-L" viewBox="0 0 100 100"><circle cx="50" cy="10" r="5" fill="url(#sg-gold)"/><path d="M50 13C31 13 25 33 25 52C25 64 19 70 12 77H88C81 70 75 64 75 52C75 33 69 13 50 13Z" fill="url(#sg-gold)" stroke="#7a4a08" stroke-width="2.5"/><circle cx="50" cy="85" r="8" fill="url(#sg-gold)" stroke="#7a4a08" stroke-width="2"/><path d="M36 30C33 40 33 52 33 60" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M14 74H86" stroke="#7a4a08" stroke-width="2"/></symbol>
+<symbol id="sy-G" viewBox="0 0 100 100"><path d="M50 22C50 14 54 8 60 6" stroke="#5a3a12" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 18C62 6 80 10 84 18C72 24 60 24 52 18Z" fill="url(#sg-leaf)"/>${[[34, 34], [50, 32], [66, 34], [42, 50], [58, 50], [34, 64], [66, 64], [50, 66], [42, 80], [58, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10.5" fill="url(#sg-grape)" stroke="#250548" stroke-width="1.5"/><circle cx="${x - 3}" cy="${y - 4}" r="2.6" fill="#fff" fill-opacity=".7"/>`).join('')}</symbol>
+<symbol id="sy-M" viewBox="0 0 100 100"><path d="M60 18C68 8 82 8 88 14C80 22 68 24 60 18Z" fill="url(#sg-leaf)"/><g transform="rotate(-22 50 56)"><ellipse cx="50" cy="56" rx="38" ry="27" fill="url(#sg-lemon)" stroke="#a87800" stroke-width="2.5"/><path d="M10 56L4 56M90 56L96 56" stroke="#c99a00" stroke-width="6" stroke-linecap="round"/><ellipse cx="38" cy="46" rx="14" ry="6" fill="#fff" fill-opacity=".55"/></g></symbol>
+<symbol id="sy-C" viewBox="0 0 100 100"><path d="M56 10C46 26 36 40 32 58M56 10C60 30 64 46 68 60" stroke="#2f7a22" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M56 12C66 2 84 6 88 14C76 20 64 20 56 12Z" fill="url(#sg-leaf)"/><circle cx="31" cy="70" r="18" fill="url(#sg-cherry)" stroke="#4a000c" stroke-width="2"/><circle cx="69" cy="72" r="18" fill="url(#sg-cherry)" stroke="#4a000c" stroke-width="2"/><ellipse cx="25" cy="63" rx="5" ry="3.5" fill="#fff" fill-opacity=".75"/><ellipse cx="63" cy="65" rx="5" ry="3.5" fill="#fff" fill-opacity=".75"/></symbol>
+<symbol id="sy-W" viewBox="0 0 100 100"><path d="M26 30L30 10L41 21L50 6L59 21L70 10L74 30Z" fill="url(#sg-gold)" stroke="#7a4a08" stroke-width="2"/><circle cx="50" cy="8" r="3.5" fill="#ff3b5c"/><rect x="6" y="30" width="88" height="46" rx="12" fill="#1a1006" stroke="url(#sg-gold)" stroke-width="5"/><text x="50" y="63" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="25" fill="url(#sg-gold)" letter-spacing="1">WILD</text><path d="M14 84H86" stroke="url(#sg-gold)" stroke-width="3" stroke-linecap="round" opacity=".7"/></symbol>
+<symbol id="sy-S" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="url(#sg-bonus)" stroke="#ffd9f6" stroke-width="3"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M50 16L58.8 36.6L80 38.4L64 52.6L69 74L50 62.6L31 74L36 52.6L20 38.4L41.2 36.6Z" fill="url(#sg-gold)" stroke="#7a4a08" stroke-width="1.5"/><text x="50" y="91" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" fill="#fff" stroke="#4a0b85" stroke-width="3" paint-order="stroke">BONUS</text></symbol>
+</svg>`;
+document.body.insertAdjacentHTML('beforeend', SLOT_SVG);
+const slotCell = (s) => `<div class="sl-cell s-${s}"><svg viewBox="0 0 100 100"><use href="#sy-${s}"/></svg></div>`;
+PAGES.slot = (v) => {
+  const S = SLOT_C, STEPS = S.steps.filter((x) => x <= MAX_BET);
+  v.innerHTML = `
+  <div class="game-head"><h2>골드 러시 7 <small>5릴 · 10라인 · 보너스 3개 = 프리스핀 (당첨 2배)</small></h2><button class="btn sm" id="slSnd"></button></div>
+  <div class="game-wrap">
+    <div>
+      <div class="sl-cab" id="slCab">
+        <div class="sl-top">
+          <div class="sl-logo"><span class="g">GOLD</span><svg viewBox="0 0 100 100"><use href="#sy-7"/></svg><span class="g">RUSH</span></div>
+          <div class="sl-max">MAX WIN <b>×2,000</b></div>
+        </div>
+        <div class="sl-fs" id="slFs"></div>
+        <div class="sl-screen" id="slScreen">
+          <div class="sl-lnum l">${S.lines.map((_, i) => `<i style="--c:${S.colors[i]}" data-ln="${i}">${i + 1}</i>`).join('')}</div>
+          <div class="sl-reels" id="slReels">${[0, 1, 2, 3, 4].map((c) => `<div class="sl-reel" data-c="${c}"><div class="sl-strip"></div></div>`).join('')}
+            <svg class="sl-lines" id="slLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="sl-lnum r">${S.lines.map((_, i) => `<i style="--c:${S.colors[i]}" data-ln="${i}">${i + 1}</i>`).join('')}</div>
+          <div class="sl-big" id="slBig"></div>
+        </div>
+        <div class="sl-msg" id="slMsg">스핀을 눌러 시작하세요 · <b>Space</b> 키로도 돌려요</div>
+        <div class="sl-ctrl">
+          <div class="sl-disp"><small>당첨</small><b id="slWin">0</b></div>
+          <div class="sl-betbox"><button class="sl-pm" id="slDn">−</button><div class="sl-disp"><small>베팅</small><b id="slBet">0</b><span id="slLine"></span></div><button class="sl-pm" id="slUp">+</button></div>
+          <button class="sl-spin" id="slSpin" aria-label="스핀"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.4 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3 4v5.5h5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SPIN</span></button>
+          <div class="sl-opts"><button id="slTurbo">⚡ 터보</button><button id="slAuto">AUTO</button><button id="slPay">배당표</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel"><h3>최근 기록</h3><table class="tbl" id="slLog"></table></div>
+      <div class="panel" style="margin-top:12px"><h3>쉬운 규칙</h3><p style="color:var(--dim);font-size:12.5px;line-height:1.8">
+        베팅 금액을 정하고 <b>SPIN</b>! 10개 라인 중 <b>왼쪽 릴부터 같은 그림 3개 이상</b> 이어지면 당첨이에요.<br>
+        <b class="gold-t">WILD</b> 는 보너스 빼고 아무 그림이나 대신해요.<br>
+        <b style="color:#ff7ad9">BONUS</b> 가 아무 데나 3개 이상 → <b>프리스핀 9 · 12 · 20회</b>, 프리스핀 중 당첨은 <b>2배</b>!<br>
+        평균 돌려받기 약 <b>97%</b> · 당첨은 2~3판에 1번 꼴 · 프리스핀은 약 135판에 1번.</p></div>
+    </div>
+  </div>`;
+  let bet = Number(localStorage.getItem('bb_slot_bet')) || 10000, busy = false, alive = true, turbo = localStorage.getItem('bb_slot_turbo') === '1', auto = 0, cycleT = 0;
+  let grid = [0, 1, 2, 3, 4].map(() => [0, 1, 2].map(() => S.fill[Math.floor(Math.random() * S.fill.length)]));
+  const reels = $$('.sl-reel', v), strips = reels.map((r) => r.firstElementChild), linesSvg = $('#slLines');
+  const msg = (h) => ($('#slMsg').innerHTML = h);
+  const T = (ms) => (turbo ? ms * 0.45 : ms);
+  const paintReel = (c) => (strips[c].innerHTML = grid[c].map(slotCell).join(''), strips[c].style.transform = 'translateY(0)');
+  grid.forEach((_, c) => paintReel(c));
+  // ── 효과음 (직접 합성) ──
+  const tn = (...a) => SND.tone(...a);
+  const sfx = {
+    start() { tn(220, 0.25, 'sawtooth', 0.05, 0, 660); },
+    stop(i) { tn(140 - i * 8, 0.09, 'square', 0.12); tn(2200, 0.02, 'square', 0.03); },
+    scat(n) { tn(880 * Math.pow(1.26, n), 0.35, 'triangle', 0.14); tn(1760 * Math.pow(1.26, n), 0.25, 'sine', 0.06, 0.05); },
+    tease() { for (let i = 0; i < 8; i++) tn(400 + i * 60, 0.12, 'sawtooth', 0.035, i * 0.12); },
+    win(x) { const n = x >= 5 ? [523, 659, 784, 1046, 1318] : [659, 880, 1046]; n.forEach((f, i) => tn(f, 0.16, 'square', 0.07, i * 0.08)); },
+    line() { tn(1046, 0.06, 'square', 0.05); },
+    count() { tn(1600 + Math.random() * 400, 0.03, 'square', 0.03); },
+    big() { [523, 659, 784, 1046, 784, 1046, 1318, 1568].forEach((f, i) => { tn(f, 0.2, 'square', 0.08, i * 0.13); tn(f / 2, 0.2, 'triangle', 0.08, i * 0.13); }); },
+    fs() { [784, 988, 1175, 1568, 1175, 1568, 1976].forEach((f, i) => tn(f, 0.14, 'square', 0.08, i * 0.09)); },
+  };
+  const sndBtn = () => ($('#slSnd').textContent = SND.on ? '🔊 소리 켜짐' : '🔇 소리 꺼짐');
+  sndBtn(); $('#slSnd').onclick = () => { SND.toggle(); sndBtn(); };
+  // ── 베팅 ──
+  const paint = () => {
+    $('#slBet').textContent = fmt(bet); $('#slLine').textContent = `라인당 ${fmt(bet / 10)}`;
+    $('#slDn').disabled = busy || bet <= STEPS[0]; $('#slUp').disabled = busy || bet >= STEPS[STEPS.length - 1];
+    $('#slSpin').classList.toggle('busy', busy); $('#slSpin').disabled = busy && !auto;
+    $('#slTurbo').classList.toggle('on', turbo);
+    $('#slAuto').classList.toggle('on', !!auto); $('#slAuto').textContent = auto ? `STOP ${auto}` : 'AUTO';
+    $('#slSpin span').textContent = auto ? 'STOP' : 'SPIN';
+  };
+  const step = (dir) => { if (busy) return; const i = STEPS.indexOf(bet); bet = STEPS[Math.max(0, Math.min(STEPS.length - 1, (i < 0 ? 3 : i) + dir))]; localStorage.setItem('bb_slot_bet', String(bet)); SND.unlock(); tn(900 + STEPS.indexOf(bet) * 40, 0.05, 'square', 0.05); paint(); };
+  $('#slDn').onclick = () => step(-1); $('#slUp').onclick = () => step(1);
+  $('#slTurbo').onclick = () => { turbo = !turbo; localStorage.setItem('bb_slot_turbo', turbo ? '1' : '0'); paint(); };
+  $('#slPay').onclick = () => {
+    const lb = bet / 10;
+    modal(`<h3>배당표 <small style="color:var(--dim);font-weight:400">(지금 베팅 ${fmt(bet)} · 라인당 ${fmt(lb)} 기준)</small></h3>
+      <div class="sl-paytbl">${['W', '7', 'D', 'B', 'L', 'G', 'M', 'C'].map((k) => `<div class="pt"><svg viewBox="0 0 100 100"><use href="#sy-${k}"/></svg><div><b>${S.name[k]}</b>${[5, 4, 3].map((n) => `<span>${n}개 <em>${fmt(lb * S.pay[k][n - 3])}</em></span>`).join('')}</div></div>`).join('')}
+        <div class="pt wide"><svg viewBox="0 0 100 100"><use href="#sy-S"/></svg><div><b>보너스 (아무 데나)</b>${[5, 4, 3].map((n) => `<span>${n}개 <em>${fmt(bet * S.scat[n][0])}</em> + 프리스핀 ${S.scat[n][1]}회</span>`).join('')}</div></div></div>
+      <p style="color:var(--dim);font-size:12px;line-height:1.7">WILD 는 보너스 빼고 모든 그림을 대신해요 · 한 라인에선 가장 큰 당첨 하나만 · 프리스핀 중 당첨 2배 · 프리스핀 중 보너스 3개면 추가 · 한 판 최대 2,000배</p>
+      <div class="sl-paylines">${S.lines.map((ln, i) => `<div><svg viewBox="0 0 50 30">${[0, 1, 2, 3, 4].map((c) => [0, 1, 2].map((r) => `<rect x="${c * 10 + 1}" y="${r * 10 + 1}" width="8" height="8" rx="1.5" fill="${ln[c] === r ? S.colors[i] : 'rgba(255,255,255,.08)'}"/>`).join('')).join('')}</svg><small>${i + 1}</small></div>`).join('')}</div>
+      <div class="modal-act"><button class="btn gold" data-close>닫기</button></div>`);
+  };
+  // ── 릴 돌리기: 결과 그림(g)으로 멈춤. 아래로 굴러가는 방식 ──
+  const spinReels = (g, { fs } = {}) => new Promise((done) => {
+    clearLines();
+    const ch = reels[0].clientHeight / 3, fin = g.map((s) => s.split(''));
+    let scatSoFar = 0, extra = 0, stopped = 0;
+    sfx.start();
+    fin.forEach((col, c) => {
+      const tease = scatSoFar >= 2;
+      if (tease) extra += T(900);
+      const n = Math.round((turbo ? 8 : 14) + c * (turbo ? 3 : 5) + (tease ? 14 : 0));
+      const fill = Array.from({ length: n }, () => S.fill[Math.floor(Math.random() * S.fill.length)]);
+      const seq = [...col, ...fill, ...grid[c]];
+      const el = strips[c];
+      el.innerHTML = seq.map(slotCell).join('');
+      const from = -(seq.length - 3) * ch, dur = T(650 + c * 230) + extra;
+      el.style.transform = `translateY(${from}px)`; el.classList.add('blur');
+      if (tease) setTimeout(() => { if (!alive) return; reels[c].classList.add('tease'); sfx.tease(); }, Math.max(0, dur - T(1100)));
+      const an = el.animate([{ transform: `translateY(${from}px)` }, { transform: `translateY(${ch * 0.14}px)`, offset: 0.93 }, { transform: 'translateY(0px)' }], { duration: dur, easing: 'cubic-bezier(.35,.05,.35,1)', fill: 'forwards' });
+      setTimeout(() => el.classList.remove('blur'), Math.max(0, dur - 220));
+      let ended = false;
+      const end = () => {
+        if (ended) return; ended = true;
+        el.style.transform = 'translateY(0px)'; an.cancel(); el.classList.remove('blur');
+        el.innerHTML = col.map(slotCell).join(''); reels[c].classList.remove('tease');
+        sfx.stop(c);
+        const sc = col.filter((s) => s === 'S').length;
+        if (sc) { $$('.s-S', el).forEach((x) => x.classList.add('land')); sfx.scat(scatTotal += sc); }
+        if (++stopped === 5) { grid = fin; done(); }
+      };
+      an.onfinish = end; setTimeout(end, dur + 300); // 화면이 가려져 애니메이션이 멈춰도 결과는 나오게
+      scatSoFar += col.filter((s) => s === 'S').length;
+    });
+    let scatTotal = 0;
+  });
+  const clearLines = () => { clearInterval(cycleT); linesSvg.innerHTML = ''; $$('.sl-cell', v).forEach((x) => x.classList.remove('win', 'dim')); $$('.sl-lnum i', v).forEach((x) => x.classList.remove('on')); };
+  const cellEl = (c, r) => strips[c].children[r];
+  const drawLine = (w, only) => {
+    const [li, , n] = w, ln = S.lines[li], col = S.colors[li];
+    const pts = ln.map((r, c) => `${c * 100 + 50},${r * 100 + 50}`).join(' ');
+    linesSvg.insertAdjacentHTML('beforeend', `<polyline points="-20,${ln[0] * 100 + 50} ${pts} 520,${ln[4] * 100 + 50}" fill="none" stroke="${col}" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linejoin="round" class="ln"/>`);
+    $$(`.sl-lnum i[data-ln="${li}"]`, v).forEach((x) => x.classList.add('on'));
+    for (let c = 0; c < n; c++) cellEl(c, ln[c]).classList.add('win');
+    if (only) $$('.sl-cell:not(.win)', v).forEach((x) => x.classList.add('dim'));
+  };
+  const showWins = (s, lb) => {
+    const all = s.w.slice();
+    if (!all.length && s.sc < 3) return;
+    all.forEach((w) => drawLine(w));
+    if (s.sc >= 3) $$('.s-S', v).forEach((x) => x.classList.add('win'));
+    $$('.sl-cell:not(.win)', v).forEach((x) => x.classList.add('dim'));
+    if (all.length > 1) {
+      let k = 0;
+      cycleT = setInterval(() => {
+        if (!alive || busy) return clearInterval(cycleT);
+        linesSvg.innerHTML = ''; $$('.sl-cell', v).forEach((x) => x.classList.remove('win', 'dim')); $$('.sl-lnum i', v).forEach((x) => x.classList.remove('on'));
+        const w = all[k++ % all.length]; drawLine(w, true);
+        msg(`라인 ${w[0] + 1} · ${S.name[w[1]]} ${w[2]}개 · <b class="gold-t">+${fmt(lb * w[3] * s.m)}</b>`);
+      }, 1500);
+    }
+  };
+  const countUp = (el, from, to, ms) => new Promise((res) => {
+    const t0 = performance.now(); let last = 0;
+    const iv = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / ms), val = Math.floor(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      el.textContent = fmt(val); if (performance.now() - last > 70) { sfx.count(); last = performance.now(); }
+      if (p >= 1 || !alive) { clearInterval(iv); el.textContent = fmt(to); res(); }
+    }, 30);
+  });
+  const coinRain = (n) => {
+    const box = $('#slScreen');
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('i'); c.className = 'sl-coin';
+      c.style.left = `${Math.random() * 100}%`; c.style.animationDelay = `${Math.random() * 1.4}s`; c.style.animationDuration = `${1.3 + Math.random() * 1.2}s`; c.style.setProperty('--r', `${Math.random() * 720 - 360}deg`);
+      box.appendChild(c); setTimeout(() => c.remove(), 4200);
+    }
+  };
+  const bigWin = async (x, amount) => {
+    const lvl = x >= 100 ? ['EPIC WIN', 'epic'] : x >= 40 ? ['MEGA WIN', 'mega'] : ['BIG WIN', ''];
+    const el = $('#slBig'); el.className = `sl-big show ${lvl[1]}`;
+    el.innerHTML = `<div class="bw-t">${lvl[0]}</div><div class="bw-n" id="slBigN">0</div><div class="bw-x">× ${x}</div>`;
+    sfx.big(); coinRain(x >= 40 ? 70 : 40); $('#slCab').classList.add('shine');
+    await countUp($('#slBigN'), 0, amount, T(x >= 40 ? 3600 : 2400));
+    await sleep(T(1200));
+    el.className = 'sl-big'; $('#slCab').classList.remove('shine');
+  };
+  const banner2 = async (html, cls, ms) => { const el = $('#slBig'); el.className = `sl-big show ${cls}`; el.innerHTML = html; await sleep(T(ms)); el.className = 'sl-big'; };
+  async function play() {
+    if (busy) return;
+    if (bet > me.balance) { auto = 0; paint(); return toast('보유머니가 부족합니다. 베팅을 낮추거나 충전 신청하세요.', 'err'); }
+    SND.unlock(); busy = true; clearLines(); paint();
+    setBal(me.balance - bet); $('#slWin').textContent = '0'; msg('행운을 빌어요…');
+    let r;
+    try { r = await api('/api/slot/spin', { amount: bet }); } catch (e) { toast(e.message, 'err'); setBal(me.balance + bet); busy = false; auto = 0; paint(); msg('다시 시도해 주세요'); return; }
+    if (!alive) return;
+    const lb = bet / 10; let total = 0;
+    // 기본 스핀
+    const s0 = r.spins[0];
+    await spinReels(s0.g); if (!alive) return;
+    const w0 = Math.floor(bet * s0.x);
+    if (w0 > 0) {
+      total = w0; sfx.win(s0.x); showWins(s0, lb);
+      if (s0.x >= 15 && r.spins.length === 1) await bigWin(s0.x, w0); else await countUp($('#slWin'), 0, w0, T(Math.min(1800, 400 + s0.x * 120)));
+      $('#slWin').textContent = fmt(total);
+      msg(`<b class="gold-t">+${fmt(w0)}</b> 당첨! ${s0.w.length ? `(${s0.w.length}라인)` : ''}`);
+    } else if (s0.sc < 3) msg(['아쉽다! 한 번 더?', '다음엔 터진다!', '조금만 더…'][Math.floor(Math.random() * 3)]);
+    // 프리스핀
+    if (r.spins.length > 1) {
+      if (!w0) showWins(s0, lb);
+      await sleep(T(900));
+      let totalFs = s0.fs, fsWin = 0;
+      sfx.fs(); await banner2(`<div class="bw-t">FREE SPINS</div><div class="bw-n">${totalFs}회</div><div class="bw-x">모든 당첨 2배!</div>`, 'fs', 2200);
+      $('#slCab').classList.add('fsmode');
+      for (let k = 1; k < r.spins.length && alive; k++) {
+        const s = r.spins[k];
+        $('#slFs').innerHTML = `FREE SPIN <b>${k}</b> / ${totalFs} · <em>×2</em> · 프리 당첨 <b>${fmt(fsWin)}</b>`;
+        clearLines(); await sleep(T(250));
+        await spinReels(s.g); if (!alive) return;
+        const wv = Math.floor(bet * s.x);
+        if (wv > 0) { sfx.win(s.x); showWins(s, lb); clearInterval(cycleT); const from = total; total += wv; fsWin += wv; await countUp($('#slWin'), from, total, T(Math.min(1400, 350 + s.x * 80))); msg(`프리스핀 <b class="gold-t">+${fmt(wv)}</b>`); }
+        if (s.fs) { totalFs += s.fs; sfx.fs(); await banner2(`<div class="bw-t">+${s.fs} FREE SPINS</div><div class="bw-x">추가!</div>`, 'fs', 1400); }
+        $('#slFs').innerHTML = `FREE SPIN <b>${k}</b> / ${totalFs} · <em>×2</em> · 프리 당첨 <b>${fmt(fsWin)}</b>`;
+        await sleep(T(wv ? 900 : 450));
+      }
+      $('#slCab').classList.remove('fsmode'); $('#slFs').innerHTML = '';
+      total = r.pay; $('#slWin').textContent = fmt(total);
+      if (r.x >= 15) await bigWin(r.x, r.pay); else await banner2(`<div class="bw-t">프리스핀 끝</div><div class="bw-n">+${fmt(r.pay)}</div><div class="bw-x">× ${r.x}</div>`, 'fs', 2000);
+      msg(`프리스핀 총 <b class="gold-t">+${fmt(r.pay)}</b>`);
+    }
+    setBal(r.balance); loadLog();
+    busy = false;
+    if (auto) { auto--; paint(); if (auto && alive) { await sleep(T(r.pay ? 1100 : 350)); if (auto && alive && !busy) play(); return; } }
+    paint();
+  }
+  $('#slSpin').onclick = () => { if (auto) { auto = 0; paint(); return; } play(); };
+  $('#slAuto').onclick = () => {
+    if (auto) { auto = 0; paint(); return; }
+    modal(`<h3>자동 스핀</h3><p style="color:var(--dim)">몇 번 돌릴까요? 지금 베팅 <b>${fmt(bet)}</b> · 언제든 STOP 으로 멈출 수 있어요.</p>
+      <div class="sl-autos">${[10, 25, 50, 100].map((n) => `<button class="btn gold" data-n="${n}">${n}회<small>${shortWon(bet * n)}</small></button>`).join('')}</div>
+      <div class="modal-act"><button class="btn" data-close>취소</button></div>`);
+    $$('.sl-autos [data-n]').forEach((b) => (b.onclick = () => { $('#modal').classList.add('hidden'); auto = Number(b.dataset.n); paint(); if (!busy) play(); }));
+  };
+  const onKey = (e) => {
+    if (!v.isConnected || e.repeat || (e.target.closest && e.target.closest('input,textarea,select,button'))) return;
+    if (e.code === 'Space') { e.preventDefault(); if (auto) { auto = 0; paint(); } else play(); }
+  };
+  document.addEventListener('keydown', onKey);
+  const loadLog = () => api('/api/history').then((hs) => {
+    if (!alive) return;
+    const log = hs.filter((x) => x.game === 'slot' && x.status === 'settled').slice(0, 12);
+    $('#slLog').innerHTML = log.length ? `<tr><th>결과</th><th class="r">베팅</th><th class="r">손익</th></tr>` + log.map((x) => {
+      const p = x.payout - x.stake;
+      return `<tr><td>${resultText('slot', x.result)}</td><td class="r num">${fmt(x.stake)}</td><td class="r num ${p > 0 ? 'win-t' : p < 0 ? 'lose-t' : ''}">${p > 0 ? '+' : ''}${fmt(p)}</td></tr>`;
+    }).join('') : '<tr><td style="color:var(--dim)">아직 기록이 없습니다.</td></tr>';
+  }).catch(() => {});
+  cleanup.push(() => { alive = false; auto = 0; clearInterval(cycleT); document.removeEventListener('keydown', onKey); });
+  loadLog(); paint();
+};
 // ───────────────────────── 짱깸뽀 가위바위보 ─────────────────────────
 // 효과음은 브라우저에서 직접 만든 소리 (오락실 기계 느낌의 삑삑 · 띠링)
 const SND = (() => {
@@ -3836,7 +4210,7 @@ const SND = (() => {
   };
   const say = (txt, rate = 1.5) => { try { if (!on || !window.speechSynthesis) return; const s = new SpeechSynthesisUtterance(txt); s.lang = 'ko-KR'; s.rate = rate; s.pitch = 1.5; speechSynthesis.cancel(); speechSynthesis.speak(s); } catch {} };
   return {
-    get on() { return on; }, toggle() { on = !on; localStorage.setItem('bb_snd', on ? '1' : '0'); if (!on && window.speechSynthesis) speechSynthesis.cancel(); return on; }, unlock: ctx, say,
+    get on() { return on; }, toggle() { on = !on; localStorage.setItem('bb_snd', on ? '1' : '0'); if (!on && window.speechSynthesis) speechSynthesis.cancel(); return on; }, unlock: ctx, say, tone,
     coin() { tone(1318, 0.07, 'square', 0.1); tone(1760, 0.22, 'square', 0.1, 0.07); },
     blip(i) { tone([523, 659, 784, 659][i % 4], 0.06, 'square', 0.05); },
     jjang() { [[784, 0], [880, 0.22], [1046, 0.44]].forEach(([f, at]) => tone(f, 0.18, 'square', 0.12, at)); say('짱 깸 뽀!', 1.3); },
@@ -3854,7 +4228,7 @@ PAGES.rps = (v) => {
   const bulbs = (n) => Array.from({ length: n }, (_, i) => `<i style="--d:${i % 2}"></i>`).join('');
   const seg = (id, label) => `<div class="cl-seg"><small>${label}</small><div><span class="ghost">88888888</span><span id="${id}">0</span></div></div>`;
   v.innerHTML = `
-  <div class="game-head"><h2>짱깸뽀 <small>옛날 오락실 가위바위보 · 이기면 램프 룰렛 최대 20배</small></h2><button class="btn sm" id="rpSnd"></button></div>
+  <div class="game-head"><h2>짱깸뽀 <small>옛날 오락실 가위바위보 · 이기면 램프 룰렛 최대 30배</small></h2><button class="btn sm" id="rpSnd"></button></div>
   <div class="game-wrap">
     <div>
       <div class="cl-cab">
@@ -3885,13 +4259,13 @@ PAGES.rps = (v) => {
         <table class="tbl cl-odds">
           <tr><th>결과</th><th class="r">확률</th><th class="r">받는 돈</th></tr>
           <tr><td class="lose-t">짐</td><td class="r num">50%</td><td class="r">0</td></tr>
-          <tr><td>이김 · 1배</td><td class="r num">30.25%</td><td class="r">본전</td></tr>
-          <tr><td>이김 · 2배</td><td class="r num">13.4%</td><td class="r">2배</td></tr>
-          <tr><td>이김 · 4배</td><td class="r num">4.25%</td><td class="r">4배</td></tr>
-          <tr><td>이김 · 7배</td><td class="r num">1.45%</td><td class="r">7배</td></tr>
-          <tr><td class="gold-t">이김 · 20배</td><td class="r num">0.65%</td><td class="r gold-t">20배</td></tr>
-        </table>
-        <p style="color:var(--dim);font-size:12px;line-height:1.7;margin:8px 0 0">한 번 낼 때 이김 · 짐 · 비김이 1/3씩, 비기면 공짜로 다시 하니까 결국 <b>이김 50% · 짐 50%</b>.<br>이기면 룰렛에서 1배 60.5% · 2배 26.8% · 4배 8.5% · 7배 2.9% · 20배 1.3%.<br>평균 돌려받기 <b>97.2%</b> (100만 걸면 평균 97만 2천).</p></div>
+          <tr><td>이김 · 1배</td><td class="r num">25%</td><td class="r">본전</td></tr>
+          <tr><td>이김 · 2배</td><td class="r num">17.25%</td><td class="r">2배</td></tr>
+          <tr><td>이김 · 3배</td><td class="r num">4.75%</td><td class="r">3배</td></tr>
+          <tr><td>이김 · 5배</td><td class="r num">2%</td><td class="r">5배</td></tr>
+          <tr><td>이김 · 10배</td><td class="r num">0.75%</td><td class="r">10배</td></tr>
+          <tr><td class="gold-t">이김 · 30배</td><td class="r num">0.25%</td><td class="r gold-t">30배</td></tr>        </table>
+        <p style="color:var(--dim);font-size:12px;line-height:1.7;margin:8px 0 0">한 번 낼 때 이김 · 짐 · 비김이 1/3씩, 비기면 공짜로 다시 하니까 결국 <b>이김 50% · 짐 50%</b>.<br>이기면 룰렛에서 1배 50% · 2배 34.5% · 3배 9.5% · 5배 4% · 10배 1.5% · 30배 0.5%.<br>평균 돌려받기 <b>98.75%</b> (100만 걸면 평균 98만 7천5백).</p></div>
       <div class="panel" style="margin-top:12px"><h3>최근 기록</h3><table class="tbl" id="rpLog"></table></div>
     </div>
   </div>`;
@@ -3967,8 +4341,8 @@ PAGES.rps = (v) => {
       await roulette(r.mult); if (!alive) return;
       SND.jackpot(r.mult); $('#rpWin').textContent = String(r.pay);
       msg(`<b class="gold-t">${r.mult}배!</b> +${fmt(r.pay)}`);
-      banner($('#banner'), `<span style="color:${r.mult >= 7 ? '#ffd166' : '#6ee7a8'}">${r.mult >= 20 ? 'JACKPOT!!' : r.mult >= 4 ? 'BIG WIN!' : r.mult >= 2 ? 'WIN!' : '본전!'}</span><small>x${r.mult} · +${fmt(r.pay)}</small>`, 2000);
-      if (r.mult >= 7) { $('.cl-cab', v).classList.add('jp'); setTimeout(() => $('.cl-cab', v) && $('.cl-cab', v).classList.remove('jp'), 2600); }
+      banner($('#banner'), `<span style="color:${r.mult >= 5 ? '#ffd166' : '#6ee7a8'}">${r.mult >= 30 ? 'JACKPOT!!' : r.mult >= 3 ? 'BIG WIN!' : r.mult >= 2 ? 'WIN!' : '본전!'}</span><small>x${r.mult} · +${fmt(r.pay)}</small>`, 2000);
+      if (r.mult >= 5) { $('.cl-cab', v).classList.add('jp'); setTimeout(() => $('.cl-cab', v) && $('.cl-cab', v).classList.remove('jp'), 2600); }
       await sleep(1300);
     }
     loadLog();
@@ -3994,7 +4368,7 @@ PAGES.rps = (v) => {
   cleanup.push(() => { alive = false; clearInterval(idleT); document.removeEventListener('keydown', onKey); if (window.speechSynthesis) speechSynthesis.cancel(); });
   api('/api/rps').then((r) => { if (!alive) return; setBal(r.balance); if (r.playing) { live = r.playing; msg('비겼던 판 이어서 · <b>골라!</b>'); spinHands(true); } else { msg(bet <= me.balance ? '<b>가위 · 바위 · 보</b> 눌러!' : 'INSERT COIN'); spinHands(false); } paint(); }).catch(() => spinHands(false));
   loadLog(); paint();
-};const RPS_LAMPS_C = [20, 1, 2, 1, 4, 1, 2, 1, 7, 1, 2, 1, 4, 1, 2, 1];
+};const RPS_LAMPS_C = [30, 1, 2, 1, 3, 2, 1, 5, 1, 2, 1, 10, 2, 1, 3, 2];
 // ───────────────────────── 떡상 로켓 (크래시 · 30초 회차) ─────────────────────────
 const CR_K = 0.2, CR_FLY = 8000, CR_MAX = 50;
 const crMult = (ms) => (ms <= 0 ? 1 : Math.floor(Math.exp((CR_K * ms) / 1000) * 100) / 100);
@@ -4363,7 +4737,7 @@ PAGES.shop = async (v) => {
 };
 // ───────────────────────── 베팅내역 ─────────────────────────
 PAGES.history = async (v) => {
-  const ui = { scope: 'today', game: 'all', pickGame: 'baccarat' };
+  const ui = { scope: 'today', game: 'all', pickGame: 'baccarat', page: 1 }, PER = 15;
   const plc = (n) => (n > 0 ? 'pl-up' : n < 0 ? 'pl-dn' : '');
   const pls = (n) => (n > 0 ? '+' : '') + fmt(n);
   const rate = (a, b) => (b ? ((a / b) * 100).toFixed(1) : '0.0');
@@ -4382,9 +4756,9 @@ PAGES.history = async (v) => {
   <div class="panel" style="margin-top:14px"><h3>항목별 적중률 <small class="h3s">누적 기준 · 어디에 걸었을 때 잘 맞았는지</small></h3>
     <div class="seg" id="hsPickTabs" style="margin-bottom:10px">${GAME_LIST.map((k) => [k, GAME_NAMES[k]]).map(([k, n]) => `<button data-g="${k}" class="${k === ui.pickGame ? 'on' : ''}">${n}</button>`).join('')}</div>
     <div class="tbl-wrap"><table class="tbl hs-tbl" id="hsPicks"></table></div></div>
-  <div class="panel" style="margin-top:14px"><h3>오늘 베팅내역
+  <div class="panel" style="margin-top:14px" id="hsList"><h3>오늘 베팅내역 <small class="h3s" id="hsCount"></small>
       <select id="hsFilter" class="hs-sel"><option value="all">전체 게임</option>${GAME_LIST.map((k) => [k, GAME_NAMES[k]]).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></h3>
-    <div class="tbl-wrap"><table class="tbl" id="hT"><tr><td>불러오는 중…</td></tr></table></div></div>`;
+    <div class="tbl-wrap"><table class="tbl" id="hT"><tr><td>불러오는 중…</td></tr></table></div><div class="pager" id="hsPager"></div></div>`;
   let stats, list;
   async function load() { [stats, list] = await Promise.all([api('/api/stats'), api('/api/history')]); paint(); }
   function sum(src) {
@@ -4430,8 +4804,15 @@ PAGES.history = async (v) => {
     }).join('');
     $('#hsPicks').innerHTML = `<tr><th>항목</th><th class="r">횟수</th><th>적중률</th><th class="r">베팅액</th><th class="r">손익</th></tr>` + (pr || `<tr><td colspan="5" class="empty">${GAME_NAMES[ui.pickGame]} 누적 기록이 없습니다.</td></tr>`);
     // 내역
-    const L = list.filter((b) => ui.game === 'all' || b.game === ui.game);
-    $('#hT').innerHTML = `<tr><th>시간</th><th>게임</th><th>회차</th><th>베팅내용</th><th>결과</th><th class="r">베팅금</th><th class="r">당첨금</th><th class="r">손익</th><th></th></tr>` +
+    const LA = list.filter((b) => ui.game === 'all' || b.game === ui.game), pages = Math.max(1, Math.ceil(LA.length / PER));
+    ui.page = Math.min(Math.max(1, ui.page), pages);
+    const L = LA.slice((ui.page - 1) * PER, ui.page * PER);
+    $('#hsCount').textContent = LA.length ? `총 ${fmt(LA.length)}건 · ${ui.page} / ${pages} 페이지` : '';
+    const nums = []; for (let p = Math.max(1, ui.page - 2); p <= Math.min(pages, Math.max(1, ui.page - 2) + 4); p++) nums.push(p);
+    $('#hsPager').innerHTML = pages > 1 ? `<button data-pg="1" ${ui.page === 1 ? 'disabled' : ''}>«</button><button data-pg="${ui.page - 1}" ${ui.page === 1 ? 'disabled' : ''}>‹ 이전</button>`
+      + nums.map((p) => `<button data-pg="${p}" class="${p === ui.page ? 'on' : ''}">${p}</button>`).join('')
+      + `<button data-pg="${ui.page + 1}" ${ui.page === pages ? 'disabled' : ''}>다음 ›</button><button data-pg="${pages}" ${ui.page === pages ? 'disabled' : ''}>»</button>` : '';
+    $$('[data-pg]', v).forEach((b) => (b.onclick = () => { ui.page = Number(b.dataset.pg); paint(); const el = $('#hsList'); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));    $('#hT').innerHTML = `<tr><th>시간</th><th>게임</th><th>회차</th><th>베팅내용</th><th>결과</th><th class="r">베팅금</th><th class="r">당첨금</th><th class="r">손익</th><th></th></tr>` +
       (L.map((b) => {
         const pend = b.status === 'pending', p = b.payout - b.stake;
         return `<tr><td>${new Date(b.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</td><td>${GAME_NAMES[b.game]}</td><td>${b.no == null ? '-' : b.no + '회'}</td><td>${betsText(b.bets)}</td><td>${pend ? '-' : resultText(b.game, b.result)}</td>
@@ -4442,7 +4823,7 @@ PAGES.history = async (v) => {
   }
   $$('#hsScope button').forEach((b) => (b.onclick = () => { ui.scope = b.dataset.s; paint(); }));
   $$('#hsPickTabs button').forEach((b) => (b.onclick = () => { ui.pickGame = b.dataset.g; paint(); }));
-  $('#hsFilter').onchange = (e) => { ui.game = e.target.value; paint(); };
+  $('#hsFilter').onchange = (e) => { ui.game = e.target.value; ui.page = 1; paint(); };
   $('#hsDelAll').onclick = () => {
     modal(`<h3>베팅내역 전체 삭제</h3><p>오늘 베팅내역 목록을 모두 지웁니다.<br>진행중인 베팅은 지워지지 않고, 누적 통계도 그대로 남습니다.</p>
       <div class="modal-act"><button class="btn" data-close>취소</button><button class="btn red" id="mDel">삭제</button></div>`);
