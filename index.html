@@ -1322,6 +1322,106 @@ button.bj-spot:not(:disabled):hover{border-color:#ffd166;box-shadow:inset 0 0 0 
 .spots.lux .lux-stake{flex-direction:column;align-items:flex-end;gap:1px;right:8px;bottom:5px}
 .spots.lux .lux-stake em{font-size:11px;line-height:1.2}
 .spots.lux .spot.sm .lux-stake{right:5px;bottom:4px}
+/* ===== 출석 · 미션 · 주간 랭킹 · 실시간 소식 ===== */
+#nav a.nav-ev{position:relative;color:#ffd98a}
+#nav a .nav-dot{display:none;position:absolute;top:6px;right:2px;width:8px;height:8px;border-radius:50%;background:#ff3b4f;box-shadow:0 0 0 2px #111,0 0 8px #ff3b4f;animation:navDot 1.2s ease-in-out infinite}
+#nav a.has-dot .nav-dot{display:block}
+@keyframes navDot{50%{transform:scale(1.35)}}
+.marquee-in .lv{color:#fff}
+.marquee-in .lv-x{color:#ffd166}.marquee-in .lv-m{color:#5fe39a}
+.live-pop{position:fixed;left:16px;bottom:18px;z-index:9000;max-width:min(380px,calc(100vw - 32px));padding:11px 16px 12px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(40,28,6,.96),rgba(18,12,2,.96));border:1.5px solid #d9a63a;box-shadow:0 0 0 4px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.55),0 0 24px rgba(255,200,80,.25);
+  color:#f5ecd6;font-size:13.5px;line-height:1.45;animation:livePopIn .45s cubic-bezier(.2,1.4,.4,1)}
+.live-pop small{display:block;font-size:10px;font-weight:900;letter-spacing:.16em;color:#ffd166;margin-bottom:2px}
+.live-pop .lv-x{color:#ffd166}.live-pop .lv-m{color:#5fe39a}
+.live-pop.week{border-color:#fff0a8;box-shadow:0 0 0 4px rgba(0,0,0,.35),0 0 40px rgba(255,214,102,.55)}
+.live-pop.out{opacity:0;transform:translateY(20px);transition:.6s}
+@keyframes livePopIn{from{opacity:0;transform:translateY(30px) scale(.9)}}
+/* 홈 이벤트 카드 */
+.ev-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.ev-card{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;text-decoration:none;color:var(--text);position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid rgba(255,209,102,.28);transition:transform .15s,border-color .15s}
+.ev-card:hover{transform:translateY(-2px);border-color:#ffd166}
+.ev-card.att{background:linear-gradient(135deg,rgba(47,111,224,.28),rgba(20,30,60,.4))}
+.ev-card.msn{background:linear-gradient(135deg,rgba(214,40,57,.28),rgba(60,15,20,.4))}
+.ev-card.rk{background:linear-gradient(135deg,rgba(255,200,60,.28),rgba(60,45,10,.4))}
+.ev-card.hot{border-color:#ffd166;box-shadow:0 0 18px rgba(255,209,102,.35);animation:evHot 1.6s ease-in-out infinite}
+@keyframes evHot{50%{box-shadow:0 0 30px rgba(255,209,102,.6)}}
+.ev-ic{font-size:30px;line-height:1}
+.ev-card div{flex:1;min-width:0}
+.ev-card b{font-size:15px}
+.ev-card p{margin:3px 0 0;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-card p b{font-size:12px;color:#ffd166}
+.ev-go{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:900;background:var(--goldg,linear-gradient(180deg,#ffe08a,#e0a52b));color:#2a1a00;flex-shrink:0}
+/* 주간 랭킹 */
+.wk-hero{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:stretch;padding:20px;border-radius:18px;margin-bottom:12px;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(255,200,60,.22),transparent 60%),linear-gradient(180deg,#1b1408,#0e0b06);border:1.5px solid rgba(255,209,102,.45);box-shadow:inset 0 0 40px rgba(0,0,0,.4)}
+.wk-info{display:flex;flex-direction:column;justify-content:center}
+.wk-info small{color:#ffd166;font-weight:900;letter-spacing:.1em}
+.wk-info>b{margin-top:6px;color:var(--dim);font-size:13px}
+.wk-cd{font-family:Georgia,serif;font-size:30px;font-weight:700;color:#fff;letter-spacing:.02em;margin-top:2px}
+.wk-champ{margin-top:10px;font-size:13px;color:#ffe7a3}
+.wk-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end}
+.wk-pod>div{text-align:center;padding:14px 8px 12px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.wk-pod .p1{order:2;padding-top:20px;border-color:#ffd166;background:linear-gradient(180deg,rgba(255,209,102,.22),rgba(0,0,0,.35));box-shadow:0 0 24px rgba(255,209,102,.25)}
+.wk-pod .p2{order:1}.wk-pod .p3{order:3}
+.wk-pod i{display:block;font-style:normal;font-size:30px;line-height:1.1}
+.wk-pod .p1 i{font-size:40px}
+.wk-pod small{display:block;font-size:11px;color:var(--dim);margin-top:4px}
+.wk-pod b{display:block;font-family:Georgia,serif;font-size:22px;color:#ffd166}
+.wk-pod span{display:block;margin-top:4px;font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;border-radius:12px;margin-bottom:12px;background:rgba(255,255,255,.04);border:1px solid var(--line2,rgba(255,255,255,.1));font-size:13.5px}
+.wk-mine>b{font-size:17px}
+.wk-tabs{display:flex;gap:6px;margin-bottom:10px}
+.wk-tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--dim);font-weight:800;cursor:pointer}
+.wk-tabs button.on{background:linear-gradient(180deg,#ffe08a,#e0a52b);color:#2a1a00;border-color:transparent}
+.wk-note{font-size:11.5px;color:var(--dim);margin:10px 2px 0;line-height:1.6}
+.rk-tbl tr.rk-top td{background:rgba(255,209,102,.05)}
+.crown-b{filter:drop-shadow(0 0 4px rgba(255,209,102,.8))}
+/* 출석 */
+.att-box{padding:18px}
+.att-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.att-top h3{margin:0 0 4px}
+.att-top p{margin:0;font-size:13px;color:var(--dim)}
+.att-top .btn{white-space:nowrap;min-width:170px}
+.att-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.att-d{text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);position:relative}
+.att-d small{display:block;font-size:10.5px;color:var(--dim)}
+.att-d b{display:block;margin-top:3px;font-size:15px;color:#ffd166}
+.att-d i{display:block;height:15px;margin-top:3px;font-style:normal;font-size:10.5px;font-weight:900}
+.att-d.done{background:linear-gradient(180deg,rgba(30,168,102,.3),rgba(30,168,102,.12));border-color:rgba(95,227,154,.5)}
+.att-d.done i{color:#5fe39a;font-size:14px}
+.att-d.today{border-color:#ffd166;box-shadow:0 0 16px rgba(255,209,102,.35);background:rgba(255,209,102,.12)}
+.att-d.today i{color:#ffd166;letter-spacing:.1em}
+.att-d:last-child b{font-size:17px}
+/* 미션 */
+.ms-cd{font-size:12px;color:var(--dim);font-weight:700}
+.ms-cd b{color:#fff;font-family:Georgia,serif}
+.ms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ms-card{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:10px}
+.ms-card h4{margin:0;font-size:15px;line-height:1.4;min-height:42px}
+.ms-tier{align-self:flex-start;font-size:11px;font-weight:900;padding:2px 10px;border-radius:99px}
+.ms-card.e .ms-tier{background:#1e7a4c;color:#d8ffe9}.ms-card.m .ms-tier{background:#2f5fc0;color:#e3ecff}.ms-card.h .ms-tier{background:#b0202f;color:#ffe3e6}
+.ms-bar{height:9px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.ms-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#e0a52b,#ffe08a);transition:width .4s}
+.ms-row{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.ms-row b{font-size:15px}
+.ms-card.ready{border-color:#ffd166;box-shadow:0 0 20px rgba(255,209,102,.3)}
+.ms-card.claimed{opacity:.6}
+.ms-card.claimed .ms-bar i{background:#5fe39a}
+@media (max-width:760px){
+  .ev-row{grid-template-columns:1fr;gap:8px}
+  .wk-hero{grid-template-columns:1fr;padding:14px;gap:12px}
+  .wk-cd{font-size:24px}
+  .wk-pod b{font-size:17px}
+  .ms-grid{grid-template-columns:1fr}
+  .att-top{flex-direction:column;align-items:stretch}
+  .att-strip{gap:4px}
+  .att-d{padding:8px 2px}.att-d b{font-size:12px}.att-d:last-child b{font-size:13px}.att-d small{font-size:9.5px}
+  .wk-tabs button{padding:9px 4px;font-size:12.5px}
+}
+.sec-title .ms-cd{margin-left:auto}
+
 </style>
 </head>
 <body>
@@ -1357,8 +1457,9 @@ button.bj-spot:not(:disabled):hover{border-color:#ffd166;box-shadow:inset 0 0 0 
       <a href="#/jump" data-r="jump">슈퍼 점프</a>
       <a href="#/ladder1" data-r="ladder1">별다리 1분</a>
 
+      <a href="#/mission" data-r="mission" class="nav-ev">출석·미션<i class="nav-dot"></i></a>
+      <a href="#/ranking" data-r="ranking" class="nav-ev">주간랭킹</a>
       <a href="#/history" data-r="history">베팅내역</a>
-      <a href="#/ranking" data-r="ranking">랭킹</a>
       <a href="#/admin" data-r="admin" class="admin-only hidden">관리자</a>
     </nav>
     <div class="user-box">
@@ -1486,7 +1587,6 @@ if (!SERVER) {
   $('#authSubmit').textContent = '입장하기';
   $('.auth-note').innerHTML = '시작 머니는 <b>0원</b> 입니다. 충전 쿠폰은 <b class="gold-t">빵상</b>에게 문의하시오.<br>매일 00시에 모든 기록이 초기화됩니다.';
   $('#btnLogout').classList.add('hidden');
-  $$('#nav a[data-r=ranking]').forEach((a) => a.remove());
 } else {
   const setMode = (m) => {
     authMode = m;
@@ -1528,7 +1628,7 @@ function showAuth() { $('#app').classList.add('hidden'); $('#auth').classList.re
 function enterApp() {
   $('#auth').classList.add('hidden'); $('#app').classList.remove('hidden');
   $('#uName').textContent = me.name; $('#uBal').textContent = fmt(me.balance);
-  route(); loadTicker();
+  route(); liveSeen = null; loadTicker(); refreshDaily();
 }
 function couponModal() {
   modal(`
@@ -1556,15 +1656,50 @@ function couponModal() {
 }
 $('#btnCharge').onclick = couponModal;
 
+// ── 실시간 소식판: 상단 흐르는 줄 + 새 소식은 화면 구석에 팝업 ──
+const shortWon = (n) => (n >= 10000 && n % 10000 === 0 ? `${fmt(n / 10000)}만` : fmt(n));
+function liveText(e) {
+  const who = `<b>${esc(e.user)}</b>님`;
+  if (e.kind === 'win') {
+    const x = e.stake ? Math.round((e.payout / e.stake) * 10) / 10 : 0;
+    return `${x >= 10 ? '💎' : '🔥'} ${who} ${GAME_NAMES[e.game] || ''} <b class="lv-x">${x}배</b> 적중! <b class="lv-m">+${fmt(e.payout - e.stake)}</b>`;
+  }
+  if (e.kind === 'week') return `👑 ${who} 주간 랭킹 <b class="lv-x">${e.info}등</b>! 상금 <b class="lv-m">+${shortWon(e.amount)}</b>`;
+  if (e.kind === 'attend') return `📅 ${who} <b class="lv-x">${e.info}일 연속</b> 출석! <b class="lv-m">+${shortWon(e.amount)}</b>`;
+  if (e.kind === 'm2') return `🎯 ${who} 어려운 미션 '${esc(e.what || '')}' 성공! <b class="lv-m">+${shortWon(e.amount)}</b>`;
+  return '';
+}
+let liveSeen = null;
 async function loadTicker() {
   try {
-    const feed = await api('/api/feed');
-    const items = ['<span>충전 쿠폰은 <b>빵상</b>에게 문의하시오</span>', '<span>바카라 · 룰렛 · 블랙잭 · 슈퍼 점프 · 현준 vs 상철 · KO 복싱 · 별다리 1분 진행중</span>', '<span>매일 <b>00시</b> 모든 기록 초기화</span>']
-      .concat(feed.map((f) => `<span>🎉 <b>${esc(f.user)}</b> 님 ${GAME_NAMES[f.game]} <b>${fmt(f.payout)}</b> 당첨!</span>`));
-    $('#ticker').innerHTML = items.join('');
+    const live = await api('/api/live');
+    const base = ['<span>📅 매일 <b>출석체크</b> 하고 최대 <b>50만</b> 받기</span>', '<span>🎯 <b>오늘의 미션</b> 3개 깨고 보상 받기</span>',
+      '<span>🏆 <b>주간 랭킹</b> 1등 상금 <b>500만</b> · 매주 월요일 00시 정산</span>', '<span>충전 쿠폰은 <b>빵상</b>에게 문의하시오</span>'];
+    const items = live.map((e) => `<span class="lv">${liveText(e)}</span>`);
+    $('#ticker').innerHTML = (items.length ? items.concat(base.slice(0, 2)) : base).join('');
+    // 처음 불러올 때는 팝업 없이 기억만, 그 뒤 새로 생긴 친구 소식만 팝업 (내 소식은 제외)
+    const key = (e) => `${e.kind}|${e.user}|${e.at}`;
+    if (liveSeen) live.filter((e) => !liveSeen.has(key(e)) && e.user !== me.name).slice(0, 3).reverse().forEach((e, i) => setTimeout(() => livePop(e), i * 1200));
+    liveSeen = new Set(live.map(key));
   } catch {}
 }
-setInterval(() => me && loadTicker(), SERVER ? 60000 : 30000);
+function livePop(e) {
+  const t = document.createElement('div');
+  t.className = 'live-pop ' + e.kind; t.innerHTML = `<small>실시간 소식</small><div>${liveText(e)}</div>`;
+  document.body.appendChild(t);
+  setTimeout(() => t.classList.add('out'), 5200); setTimeout(() => t.remove(), 6000);
+}
+setInterval(() => me && loadTicker(), SERVER ? 20000 : 10000);
+// 받을 수 있는 출석·미션 보상이 있으면 메뉴에 빨간 점
+let dailyState = null;
+async function refreshDaily() {
+  try {
+    dailyState = await api('/api/daily');
+    const can = !dailyState.attend.done || dailyState.missions.some((m) => m.done && !m.claimed);
+    $$('#nav a[data-r=mission]').forEach((a) => a.classList.toggle('has-dot', can));
+  } catch {}
+}
+setInterval(() => me && refreshDaily(), SERVER ? 60000 : 8000);
 
 // ───────────────────────── 라우터 ─────────────────────────
 const PAGES = {};
@@ -1581,7 +1716,7 @@ function route() {
 window.addEventListener('hashchange', route);
 
 // ───────────────────────── 공통 UI ─────────────────────────
-const CHIPS = [[1000, '1천', '#6b7280'], [5000, '5천', '#d62839'], [10000, '1만', '#2f6fe0'], [50000, '5만', '#1ea866'], [100000, '10만', '#222a3d'], [500000, '50만', '#8b4ae0']];
+const CHIPS = [[1000, '1천', '#6b7280'], [5000, '5천', '#d62839'], [10000, '1만', '#2f6fe0'], [50000, '5만', '#1ea866'], [100000, '10만', '#222a3d'], [500000, '50만', '#8b4ae0'], [1000000, '100만', '#c8961e']];
 let curChip = 10000;
 const chipBar = () => `<div class="chipbar">${CHIPS.map(([v, l, c]) => `<button class="chip ${v === curChip ? 'on' : ''}" data-chip="${v}" style="--c:${c}"><span>${l}</span></button>`).join('')}</div>`;
 // 트럼프 카드 (실제 카드처럼 무늬 배치)
@@ -1834,7 +1969,7 @@ function bacDockLoop(v, ctrl) {
 
 // ───────────────────────── 공통 베팅 박스 (바카라 제외) ─────────────────────────
 // groups: [{ title, cols, picks: [{ k, label, color, img, odds }] }]
-const MAX_BET = 5000000;
+const MAX_BET = 10000000;
 function betPanel(root, game, ctrl, { groups, onePerRound = false }) {
   const all = groups.flatMap((g) => g.picks), byK = Object.fromEntries(all.map((p) => [p.k, p]));
   root.innerHTML = `
@@ -1853,7 +1988,7 @@ function betPanel(root, game, ctrl, { groups, onePerRound = false }) {
     <div class="bp-amount">
       <div class="bp-input"><span class="won">₩</span><input data-bp-amt inputmode="numeric" autocomplete="off" value="10,000" aria-label="베팅금액"><button class="bp-max" data-bp-q="max">MAX</button></div>
       <div class="bp-quick">
-        ${[[1000, '+1천'], [5000, '+5천'], [10000, '+1만'], [50000, '+5만'], [100000, '+10만'], [500000, '+50만']].map(([n, l]) => `<button data-bp-q="${n}">${l}</button>`).join('')}
+        ${[[1000, '+1천'], [5000, '+5천'], [10000, '+1만'], [50000, '+5만'], [100000, '+10만'], [500000, '+50만'], [1000000, '+100만']].map(([n, l]) => `<button data-bp-q="${n}">${l}</button>`).join('')}
         <button data-bp-q="half">절반</button><button data-bp-q="0">초기화</button>
       </div>
     </div>
@@ -1939,6 +2074,11 @@ PAGES.home = async (v) => {
     <div class="actions"><a class="btn red" href="#/baccarat">바카라 바로가기</a><button class="btn gold" id="heroCharge">쿠폰 충전하기</button></div>
     <div class="chips-deco" aria-hidden="true">${CHIPS.slice(1, 5).map(([, l, c], i) => `<div class="chip" style="--c:${c};transform:rotate(${i * 12 - 18}deg) translateY(${i % 2 ? 14 : -10}px);width:86px;height:86px;font-size:16px"><span>${l}</span></div>`).join('')}</div>
   </section>
+  <div class="ev-row">
+    <a class="ev-card att" href="#/mission"><span class="ev-ic">📅</span><div><b>출석 체크</b><p id="evAtt">매일 출석하면 최대 50만</p></div><span class="ev-go">받기</span></a>
+    <a class="ev-card msn" href="#/mission"><span class="ev-ic">🎯</span><div><b>오늘의 미션</b><p id="evMsn">미션 3개 깨고 보상 받기</p></div><span class="ev-go">도전</span></a>
+    <a class="ev-card rk" href="#/ranking"><span class="ev-ic">🏆</span><div><b>주간 랭킹</b><p id="evRk">1등 500만 · 매주 월요일 정산</p></div><span class="ev-go">순위</span></a>
+  </div>
   <div class="sec-title">실시간 미니게임</div>
   <div class="games">
     ${gcard('baccarat', 'bac', '<span class="gt">BACCARAT</span><span class="gs">PLAYER · BANKER</span>', '바카라', '40초 회차 · 타이 8배 · 페어 11배', 'LIVE')}
@@ -1955,6 +2095,18 @@ PAGES.home = async (v) => {
       <button class="btn gold" style="margin-top:14px" id="homeCoupon">쿠폰 입력하기</button></div></div>
   </div>`;
   $('#heroCharge').onclick = couponModal; $('#homeCoupon').onclick = couponModal;
+  api('/api/daily').then((s) => {
+    if (!v.isConnected) return;
+    $('#evAtt').innerHTML = s.attend.done ? `오늘 출석 완료 ✓ · <b>${s.attend.streak}일 연속</b>` : `지금 받기 <b>+${shortWon(s.attend.pay)}</b> · ${s.attend.streak}일째`;
+    const left = s.missions.filter((m) => !m.claimed).length, ready = s.missions.filter((m) => m.done && !m.claimed).length;
+    $('#evMsn').innerHTML = ready ? `<b>보상 ${ready}개</b> 받을 수 있어요!` : left ? `남은 미션 <b>${left}개</b> · 최대 +${shortWon(s.missions.reduce((a, m) => a + (m.claimed ? 0 : m.pay), 0))}` : '오늘 미션 모두 완료 ✓';
+    $$('.ev-card.att,.ev-card.msn', v).forEach((c, i) => c.classList.toggle('hot', i === 0 ? !s.attend.done : ready > 0));
+  }).catch(() => {});
+  api('/api/season').then((s) => {
+    if (!v.isConnected) return;
+    const i = s.now.findIndex((r) => r.name === me.name);
+    $('#evRk').innerHTML = i >= 0 ? `이번 주 내 순위 <b>${i + 1}등</b> · ${s.now[0] ? esc(s.now[0].name) + ' 1위' : ''}` : '1등 500만 · 매주 월요일 정산';
+  }).catch(() => {});
   const feed = await api('/api/feed');
   $('#hFeed').innerHTML = feed.length ? feed.slice(0, 8).map((f) => `<tr><td><b>${esc(f.user)}</b></td><td>${GAME_NAMES[f.game]}</td><td class="r win-t">+${fmt(f.payout)}</td></tr>`).join('') : '<tr><td style="color:var(--dim)">오늘은 아직 당첨 기록이 없습니다.</td></tr>';
 };
@@ -3414,18 +3566,93 @@ PAGES.history = async (v) => {
   await load();
   const iv = setInterval(load, SERVER ? 30000 : 5000); cleanup.push(() => clearInterval(iv));
 };
-// ───────────────────────── 랭킹 (서버 모드) ─────────────────────────
-if (SERVER) PAGES.ranking = async (v) => {
-  v.innerHTML = `<div class="page-head"><h2>보유머니 랭킹</h2><p>친구들 보유머니 순위 (실시간)</p></div>
-    <div class="panel"><div class="tbl-wrap"><table class="tbl rk-tbl" id="rkT"><tr><td>불러오는 중…</td></tr></table></div></div>`;
-  const load = async () => {
-    const list = await api('/api/ranking'); if (!v.isConnected) return;
-    $('#rkT').innerHTML = `<tr><th>순위</th><th>닉네임</th><th class="r">보유머니</th></tr>` + list.map((r, i) =>
-      `<tr class="${r.name === me.name ? 'rk-me' : ''}"><td><span class="rk-no n${i + 1}">${i + 1}</span></td><td><b>${esc(r.name)}</b>${r.name === me.name ? ' <small class="gold-t">(나)</small>' : ''}</td><td class="r num gold-t"><b>${fmt(r.balance)}</b></td></tr>`).join('');
+// ───────────────────────── 주간 랭킹 (매주 월요일 00시 리셋 · 1~3등 상금) ─────────────────────────
+const hms = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); return `${d ? d + '일 ' : ''}${String(Math.floor((s % 86400) / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+const weekLabel = (t) => { const md = (x) => { const d = new Date(x + 9 * 3600000); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; }; return `이번 주 ${md(t)} ~ ${md(t + 6 * 86400000)}`; };
+const plsW = (n) => `<b class="${n > 0 ? 'pl-up' : n < 0 ? 'pl-dn' : ''}">${n > 0 ? '+' : ''}${fmt(n)}</b>`;
+PAGES.ranking = async (v) => {
+  let tab = 'now', S = null;
+  v.innerHTML = `<div class="page-head"><h2>주간 랭킹</h2><p>이번 주 게임 수익 순위 · 매주 <b class="gold-t">월요일 00시</b>에 모두 0부터 다시 시작</p></div>
+    <section class="wk-hero">
+      <div class="wk-info"><small id="wkLbl">이번 주</small><b>정산까지</b><div class="wk-cd" id="wkCd">--:--:--</div><div class="wk-champ" id="wkChamp"></div></div>
+      <div class="wk-pod">${['🥇', '🥈', '🥉'].map((m, i) => `<div class="p${i + 1}"><i>${m}</i><small>${i + 1}등 상금</small><b id="wkP${i}">-</b><span id="wkN${i}">-</span></div>`).join('')}</div>
+    </section>
+    <div class="wk-mine" id="wkMine"></div>
+    <div class="tabs wk-tabs"><button data-t="now" class="on">이번 주 수익</button><button data-t="last">지난주 결과</button><button data-t="rich">보유머니 순위</button></div>
+    <div class="panel"><div class="tbl-wrap"><table class="tbl rk-tbl" id="rkT"><tr><td>불러오는 중…</td></tr></table></div>
+      <p class="wk-note">수익 = 그 주에 게임에서 받은 돈 − 건 돈 (쿠폰·출석·미션 보상은 빼고 계산) · 1~3등은 수익이 플러스일 때 상금 지급</p></div>`;
+  const nm = (n) => `<b>${esc(n)}</b>${S && S.champ === n ? ' <span class="crown-b" title="지난주 챔피언">👑</span>' : ''}${n === me.name ? ' <small class="gold-t">(나)</small>' : ''}`;
+  const rkNo = (i) => `<span class="rk-no n${i + 1}">${i + 1}</span>`;
+  const paint = () => {
+    if (!S || !v.isConnected) return;
+    $$('.wk-tabs button', v).forEach((b) => b.classList.toggle('on', b.dataset.t === tab));
+    $('#wkLbl').textContent = weekLabel(S.startAt);
+    $('#wkChamp').innerHTML = S.champ ? `👑 지난주 챔피언 <b>${esc(S.champ)}</b>` : '';
+    S.prizes.forEach((p, i) => { $('#wkP' + i).textContent = shortWon(p); $('#wkN' + i).innerHTML = S.now[i] ? esc(S.now[i].name) : '비어 있음'; });
+    const i = S.now.findIndex((r) => r.name === me.name);
+    $('#wkMine').innerHTML = `<span>이번 주 내 수익</span>${plsW(S.mine.profit)}<span class="dimt">${fmt(S.mine.n)}판</span><span>${i >= 0 ? `현재 <b class="gold-t">${i + 1}등</b>${i < 3 ? (S.mine.profit > 0 ? ' · 상금권!' : ' · 수익이 플러스여야 상금') :` · 3등까지 <b>${fmt(Math.max(0, (S.now[2] ? S.now[2].profit : 0) - S.mine.profit + 1))}</b>`}` : '아직 이번 주 기록이 없어요'}</span>`;
+    const T = $('#rkT');
+    if (tab === 'rich') {
+      T.innerHTML = `<tr><th>순위</th><th>닉네임</th><th class="r">보유머니</th></tr>` + S.rich.map((r, k) =>
+        `<tr class="${r.name === me.name ? 'rk-me' : ''}"><td>${rkNo(k)}</td><td>${nm(r.name)}</td><td class="r num gold-t"><b>${fmt(r.balance)}</b></td></tr>`).join('');
+      return;
+    }
+    const list = tab === 'now' ? S.now : S.last;
+    T.innerHTML = list.length ? `<tr><th>순위</th><th>닉네임</th><th class="r">판수</th><th class="r">${tab === 'now' ? '이번 주 수익' : '지난주 수익'}</th>${tab === 'last' ? '<th class="r">상금</th>' : ''}</tr>` + list.map((r, k) =>
+      `<tr class="${r.name === me.name ? 'rk-me' : ''} ${k < 3 ? 'rk-top' : ''}"><td>${rkNo(k)}</td><td>${nm(r.name)}</td><td class="r num">${fmt(r.n)}</td><td class="r num">${plsW(r.profit)}</td>${tab === 'last' ? `<td class="r num gold-t">${k < 3 && r.profit > 0 ? '+' + shortWon(S.prizes[k]) : '-'}</td>` : ''}</tr>`).join('')
+      : `<tr><td style="color:var(--dim)">${tab === 'now' ? '이번 주는 아직 기록이 없어요. 첫 1등을 노려보세요!' : '지난주 기록이 없어요.'}</td></tr>`;
+  };
+  $$('.wk-tabs button', v).forEach((b) => (b.onclick = () => { tab = b.dataset.t; paint(); }));
+  const load = async () => { try { S = await api('/api/season'); paint(); } catch (e) { if (v.isConnected && !S) $('#rkT').innerHTML = `<tr><td>${esc(e.message)}</td></tr>`; } };
+  await load();
+  const iv = setInterval(load, SERVER ? 30000 : 5000), cd = setInterval(() => { if (S && v.isConnected) { $('#wkCd').textContent = hms(S.endsAt - Date.now()); if (Date.now() > S.endsAt + 3000) { S.endsAt = Infinity; load(); } } }, 1000);
+  cleanup.push(() => { clearInterval(iv); clearInterval(cd); });
+};
+
+// ───────────────────────── 출석 · 오늘의 미션 ─────────────────────────
+PAGES.mission = async (v) => {
+  v.innerHTML = `<div class="page-head"><h2>출석 · 오늘의 미션</h2><p>매일 <b class="gold-t">00시</b>에 새 미션 · 출석은 연속으로 할수록 보상 UP</p></div>
+    <section class="att-box panel"><div class="att-top"><div><h3>📅 출석 체크</h3><p id="attSub">-</p></div><button class="btn gold" id="attGo">출석하기</button></div>
+      <div class="att-strip" id="attStrip"></div></section>
+    <div class="sec-title">🎯 오늘의 미션 <small class="ms-cd">새 미션까지 <b id="msCd">--:--:--</b></small></div>
+    <div class="ms-grid" id="msGrid"></div>`;
+  let S = null, busy = false;
+  const TIER = [['쉬움', 'e'], ['보통', 'm'], ['어려움', 'h']];
+  const paint = () => {
+    if (!S || !v.isConnected) return;
+    const a = S.attend, pos = (a.streak - 1) % 7, base = a.streak - pos;
+    $('#attSub').innerHTML = a.done ? `오늘 출석 완료! <b class="gold-t">${a.streak}일 연속</b> · 내일 오면 <b>+${shortWon(attendPayC(a.streak + 1, a.table))}</b>`
+      : a.streak > 1 ? `<b class="gold-t">${a.streak - 1}일 연속</b> 출석중! 오늘 오면 ${a.streak}일째 · 하루라도 빠지면 1일부터 다시` : '매일 들어와서 출석하면 하루하루 보상이 커져요';
+    const btn = $('#attGo'); btn.disabled = a.done || busy; btn.textContent = a.done ? '출석 완료 ✓' : `출석하고 +${shortWon(a.pay)} 받기`;
+    $('#attStrip').innerHTML = Array.from({ length: 7 }, (_, k) => {
+      const dno = base + k, st = k < pos || (k === pos && a.done) ? 'done' : k === pos ? 'today' : '';
+      return `<div class="att-d ${st}"><small>${dno}일째</small><b>${shortWon(attendPayC(dno, a.table))}</b><i>${st === 'done' ? '✓' : st === 'today' ? 'TODAY' : ''}</i></div>`;
+    }).join('');
+    $('#msGrid').innerHTML = S.missions.map((m) => {
+      const pct = Math.round((m.n / m.goal) * 100), [tn, tc] = TIER[m.i] || TIER[0];
+      const prog = m.money ? `${shortWon(m.n)} / ${shortWon(m.goal)}` : `${m.n} / ${m.goal}`;
+      return `<div class="ms-card ${tc} ${m.claimed ? 'claimed' : m.done ? 'ready' : ''}"><span class="ms-tier">${tn}</span><h4>${esc(m.t)}</h4>
+        <div class="ms-bar"><i style="width:${pct}%"></i></div><div class="ms-row"><span>${prog}</span><b class="gold-t">+${shortWon(m.pay)}</b></div>
+        <button class="btn ${m.done && !m.claimed ? 'gold' : ''} block" data-m="${m.i}" ${m.done && !m.claimed && !busy ? '' : 'disabled'}>${m.claimed ? '보상 받음 ✓' : m.done ? '보상 받기' : '진행중'}</button></div>`;
+    }).join('');
+    $$('[data-m]', v).forEach((b) => (b.onclick = () => claim(Number(b.dataset.m))));
+  };
+  const load = async () => { try { S = await api('/api/daily'); paint(); dailyState = S; $$('#nav a[data-r=mission]').forEach((x) => x.classList.toggle('has-dot', !S.attend.done || S.missions.some((m) => m.done && !m.claimed))); } catch (e) { toast(e.message, 'err'); } };
+  const claim = async (i) => {
+    busy = true; paint();
+    try { const r = await api('/api/mission', { i }); setBal(r.balance); toast(`🎯 미션 성공! <b class="gold-t">+${fmt(r.amount)}</b>`, 'win'); } catch (e) { toast(e.message, 'err'); }
+    busy = false; await load();
+  };
+  $('#attGo').onclick = async () => {
+    busy = true; paint();
+    try { const r = await api('/api/attend', {}); setBal(r.balance); toast(`📅 ${r.streak}일 연속 출석! <b class="gold-t">+${fmt(r.amount)}</b>`, 'win'); } catch (e) { toast(e.message, 'err'); }
+    busy = false; await load();
   };
   await load();
-  const iv = setInterval(load, 30000); cleanup.push(() => clearInterval(iv));
+  const iv = setInterval(load, SERVER ? 30000 : 5000), cd = setInterval(() => { if (S && v.isConnected) { $('#msCd').textContent = hms(S.resetAt - Date.now()); if (Date.now() > S.resetAt + 2000) { S.resetAt = Infinity; load(); } } }, 1000);
+  cleanup.push(() => { clearInterval(iv); clearInterval(cd); });
 };
+const attendPayC = (s, table) => table[Math.min(Math.max(s, 1), table.length) - 1];
 
 // ───────────────────────── 관리자 (빵상 전용) ─────────────────────────
 const ADMIN_KEY = 'bbangsang_admin';
@@ -3433,6 +3660,7 @@ const adminApi = (path, body) => api(path, body, { 'x-admin': sessionStorage.get
 const LOG_LABEL = {
   register: ['가입', 'ok'], login: ['로그인', ''], login_fail: ['로그인 실패', 'bad'], coupon: ['쿠폰 충전', 'gold'], coupon_fail: ['쿠폰 틀림', 'bad'],
   adjust: ['머니 조정', 'gold'], ban: ['이용 정지', 'bad'], unban: ['정지 해제', 'ok'], pw_reset: ['비번 초기화', ''], delete_user: ['회원 삭제', 'bad'],
+  attend: ['출석 보상', 'gold'], mission: ['미션 보상', 'gold'], week_prize: ['주간 상금', 'gold'],
 };
 const dt = (t) => t ? new Date(t).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) : '-';
 const ago = (t) => {
