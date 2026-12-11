@@ -4938,7 +4938,9 @@ PAGES.snail = (v) => {
 };
 // ───────────────────────── 빵상 파칭코 (적룡 · 폭염) ─────────────────────────
 // 판 그림(756×756) 위 실제 핀 위치로 물리 계산 → 구멍별로 길을 모아 두고, 서버가 정한 결과에 맞는 길을 골라 보여줌 (보이는 대로 돈 계산)
-const PC_COUNTS = [50, 100, 200, 500, 1000, 2000, 3000]; // 서버 PC_N 과 같게
+const PC_COUNTS = [50, 100, 200, 500, 1000, 2000, 3000];
+const PC_MAXBET = 1000000000; // 서버 PC_MAX 와 같게 (파칭코만 10억)
+const pcWon = (x) => (x >= 100000000 && x % 100000000 === 0 ? `${fmt(x / 100000000)}억` : x >= 10000000 && x % 10000000 === 0 ? `${fmt(x / 10000000)}천만` : shortWon(x)); // 서버 PC_N 과 같게
 const PC = (() => {
   const W = 756, H = 756, BR = 7, PR = 3.5, CX = 378, CY = 378, R = 338;
   const LCD = { x: 226, y: 245, w: 308, h: 225 };
@@ -5041,11 +5043,11 @@ const pcCat = (sp) => (sp.k ? 2 : sp.d[0] === sp.d[2] ? 1 : 0);
 const pcWpick = (w) => { let t = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < w.length; i++) { t -= w[i]; if (t < 0) return i; } return 0; };
 function pachiPage(v, th) {
   const T0 = PC_TH[th], I = window.PCIMG || {}, { W, H, LCD } = PC;
-  const STEPS = [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000].filter((x) => x <= MAX_BET);
+  const STEPS = [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000, 20000000, 50000000, 100000000, 200000000, 500000000, 1000000000];
   const pct = (a, b) => `${(a / b) * 100}%`;
   const strip = () => [7, 1, 9, 2, 8, 5, 7, 3, 6, 4, 9, 7].map((d) => `<img src="${I[PC_SYM[d]]}" alt="">`).join('');
   v.innerHTML = `
-  <div class="game-head"><h2>${T0.name} <small>구슬 최대 3천개 · START → 그림 3개 맞추면 대박 · 연짱 최대 20번</small></h2><button class="btn sm" id="pcSnd"></button></div>
+  <div class="game-head"><h2>${T0.name} <small>최대 10억 · 구슬 최대 3천개 · START → 그림 3개 맞추면 대박 · 연짱 최대 20번</small></h2><button class="btn sm" id="pcSnd"></button></div>
   <div class="game-wrap">
     <div>
       <div class="pc-cab th-${th}" id="pcCab">
@@ -5075,7 +5077,7 @@ function pachiPage(v, th) {
         <div class="pc-ctrl" id="pcBuy">
           <div class="pc-nrow"><small>구슬 개수</small><div class="pc-seg" id="pcN">${PC_COUNTS.map((x) => `<button data-n="${x}">${x >= 1000 ? `${x / 1000}천` : x}개</button>`).join('')}</div></div>
           <div class="pc-bet"><button class="pc-step" id="pcDown">−</button><div class="pc-betv"><small>건 돈 (구슬 전부)</small><b id="pcBetV">0</b><span id="pcPer"></span></div><button class="pc-step" id="pcUp">+</button></div>
-          <div class="pc-quick">${[1000, 5000, 10000, 50000, 100000, 500000, 1000000].filter((x) => x <= MAX_BET).map((x) => `<button data-q="${x}">${shortWon(x)}</button>`).join('')}<button data-q="half">½</button><button data-q="x2">×2</button><button data-q="max">MAX</button></div>
+          <div class="pc-quick">${[1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000].map((x) => `<button data-q="${x}">${pcWon(x)}</button>`).join('')}<button data-q="half">½</button><button data-q="x2">×2</button><button data-q="max">MAX</button></div>
           <button class="pc-go" id="pcGo">🎯 구슬 사서 시작</button>
         </div>
         <div class="pc-ctrl hidden" id="pcPlay">
@@ -5291,10 +5293,10 @@ function pachiPage(v, th) {
     $('#pcSpd').textContent = `속도 x${spd}`; $('#pcSpd').classList.toggle('on', spd > 1);
     if (!playing) { $('#pcLeft').textContent = fmt(n); $('#pcWon').textContent = '0'; $('#pcHits').textContent = '0'; $('#pcPay').textContent = '0'; $$('#pcHold i', v).forEach((x) => (x.className = '')); }
   }
-  const setBet = (x) => { if (S || busy) return; x = Math.max(1000, Math.min(MAX_BET, Math.floor(x / 1000) * 1000)); if (x > me.balance && me.balance >= 1000) { x = Math.floor(me.balance / 1000) * 1000; toast('보유머니만큼만 걸었어요.', ''); } bet = x; localStorage.setItem('bb_pc_bet', String(bet)); SND.coin(); panel(); };
+  const setBet = (x) => { if (S || busy) return; x = Math.max(1000, Math.min(PC_MAXBET, Math.floor(x / 1000) * 1000)); if (x > me.balance && me.balance >= 1000) { x = Math.floor(me.balance / 1000) * 1000; toast('보유머니만큼만 걸었어요.', ''); } bet = x; localStorage.setItem('bb_pc_bet', String(bet)); SND.coin(); panel(); };
   const step = (dir) => { const i = STEPS.findIndex((s) => s >= bet); const cur = i < 0 ? STEPS.length - 1 : STEPS[i] === bet ? i : dir > 0 ? i - 1 : i; setBet(STEPS[Math.max(0, Math.min(STEPS.length - 1, cur + dir))]); };
   $('#pcUp').onclick = () => step(1); $('#pcDown').onclick = () => step(-1);
-  $$('.pc-quick [data-q]', v).forEach((b) => (b.onclick = () => { const q = b.dataset.q; setBet(q === 'half' ? bet / 2 : q === 'x2' ? bet * 2 : q === 'max' ? Math.min(MAX_BET, me.balance) : Number(q)); }));
+  $$('.pc-quick [data-q]', v).forEach((b) => (b.onclick = () => { const q = b.dataset.q; setBet(q === 'half' ? bet / 2 : q === 'x2' ? bet * 2 : q === 'max' ? Math.min(PC_MAXBET, me.balance) : Number(q)); }));
   $$('#pcN button', v).forEach((b) => (b.onclick = () => { if (S) return; n = Number(b.dataset.n); localStorage.setItem('bb_pc_n', String(n)); panel(); }));
   $('#pcGo').onclick = async () => {
     if (busy || S) return; if (bet > me.balance) return toast('보유머니가 부족합니다. 금액을 낮추거나 충전 신청하세요.', 'err');
