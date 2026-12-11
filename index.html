@@ -5835,7 +5835,7 @@ PAGES.history = async (v) => {
       + `<button data-pg="${ui.page + 1}" ${ui.page === pages ? 'disabled' : ''}>다음 ›</button><button data-pg="${pages}" ${ui.page === pages ? 'disabled' : ''}>»</button>` : '';
     $$('[data-pg]', v).forEach((b) => (b.onclick = () => { ui.page = Number(b.dataset.pg); paint(); const el = $('#hsList'); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));    $('#hT').innerHTML = `<tr><th>시간</th><th>게임</th><th>회차</th><th>베팅내용</th><th>결과</th><th class="r">베팅금</th><th class="r">당첨금</th><th></th></tr>` +
       (L.map((b) => {
-        const pend = b.status === 'pending';
+        const pend = b.status !== 'settled';
         return `<tr><td>${new Date(b.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</td><td>${GAME_NAMES[b.game]}</td><td>${b.no == null ? '-' : b.no + '회'}</td><td>${betsText(b.bets)}</td><td>${pend ? '-' : resultText(b.game, b.result)}</td>
           <td class="r num">${fmt(b.stake)}</td><td class="r num ${pend ? 'pend-t' : b.payout > b.stake ? 'pl-up' : b.payout ? '' : 'pl-dn'}">${pend ? '진행중' : fmt(b.payout)}</td>
           <td class="r">${pend ? '' : `<button class="hs-x" data-del="${b.id}" title="이 내역 삭제">삭제</button>`}</td></tr>`;
@@ -5997,7 +5997,7 @@ if (SERVER) PAGES.admin = async (v) => {
     if (ui.tab === 'bets') {
       $('#admT').innerHTML = `<tr><th>시간</th><th>닉네임</th><th>게임</th><th>회차</th><th>베팅내용</th><th>결과</th><th class="r">베팅금</th><th class="r">당첨금</th><th class="r">손익</th></tr>` +
         (ui.rows.map((b) => {
-          const pend = b.status === 'pending';
+          const pend = b.status !== 'settled', p = b.payout - b.stake;
           return `<tr><td>${dt(b.at)}</td><td><b>${esc(b.name)}</b>${b.hidden ? ' <span class="adm-tag" title="손님이 자기 내역에서 지운 기록">숨김</span>' : ''}</td><td>${GAME_NAMES[b.game]}</td><td>${b.no == null ? '-' : b.no + '회'}</td><td>${betsText(b.bets)}</td>
             <td>${pend ? '-' : resultText(b.game, b.result)}</td><td class="r num">${fmt(b.stake)}</td><td class="r num">${pend ? '-' : fmt(b.payout)}</td>
             <td class="r num ${pend ? 'pend-t' : plcN(p)}">${pend ? '진행중' : plsN(p)}</td></tr>`;
